@@ -186,6 +186,113 @@
     }
 
     /* =========================================
+       FÁZE 0: ÚVODNÍ OKNO (DOSTUPNÁ AKTUALIZACE)
+       ========================================= */
+    .intro-wrap {
+      text-align: center;
+    }
+
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: #be185d;
+      background: #fdf2f8;
+      border: 1.5px solid #f9a8d4;
+      margin-bottom: 14px;
+    }
+
+    .intro-title {
+      margin-bottom: 10px;
+    }
+
+    .intro-sub {
+      margin-bottom: 22px;
+    }
+
+    .version-compare {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .version-box {
+      flex: 1;
+      max-width: 165px;
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: #fdf2f8;
+      border: 1.5px solid #fbcfe8;
+      text-align: center;
+    }
+
+    .version-box--new {
+      background: linear-gradient(155deg, #ffffff 0%, #fce7f3 100%);
+      border-color: #f472b6;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.16);
+    }
+
+    .version-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .version-num {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 850;
+      color: #9d5273;
+    }
+
+    .version-box--new .version-num {
+      color: #db2777;
+    }
+
+    .version-arrow {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ec4899;
+      flex-shrink: 0;
+    }
+
+    .intro-start-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 750;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.28);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .intro-start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(219, 39, 119, 0.36);
+    }
+
+    .intro-start-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* =========================================
        FÁZE 1: INSTALACE + VYSKAKOVACÍ OPRAVY
        ========================================= */
     h1 {
@@ -1019,8 +1126,31 @@
   </div>
 
   <main class="card">
+    <!-- FÁZE 0: Úvodní obrazovka s dostupnou aktualizací -->
+    <section id="phase-intro" class="phase intro-wrap" aria-live="polite">
+      <div class="intro-pill">🎀 Dostupná aktualizace</div>
+      <h1 class="intro-title">Nová verze 18.0 je připravena!</h1>
+      <p class="subtitle intro-sub">
+        Momentálně používáš verzi 17.0. Dneska vyšla důležitá narozeninová aktualizace.
+      </p>
+
+      <div class="version-compare" aria-label="Přechod z verze 17.0 na verzi 18.0">
+        <div class="version-box">
+          <span class="version-label">Současná verze</span>
+          <span class="version-num">17.0</span>
+        </div>
+        <span class="version-arrow" aria-hidden="true">→</span>
+        <div class="version-box version-box--new">
+          <span class="version-label">Nová verze</span>
+          <span class="version-num">18.0 ✨</span>
+        </div>
+      </div>
+
+      <button type="button" id="start-update-btn" class="intro-start-btn">Aktualizovat na 18.0</button>
+    </section>
+
     <!-- FÁZE 1: Instalace verze Dospělost 18.0 -->
-    <section id="phase-install" class="phase" aria-live="polite">
+    <section id="phase-install" class="phase hidden" aria-hidden="true" aria-live="polite">
       <h1>Instalace verze Dospělost 18.0</h1>
       <p class="subtitle">Příprava systému na novou životní etapu...</p>
 
@@ -1263,6 +1393,8 @@
         }, 220);
       }
 
+      const phaseIntro = document.getElementById("phase-intro");
+      const startUpdateBtn = document.getElementById("start-update-btn");
       const phaseInstall = document.getElementById("phase-install");
       const phaseGifts = document.getElementById("phase-gifts");
       const progressFill = document.getElementById("progress-fill");
@@ -1550,7 +1682,23 @@
         }
       });
 
-      startInstallFlow();
+      let updateStarted = false;
+      startUpdateBtn.addEventListener("click", () => {
+        if (updateStarted) return;
+        updateStarted = true;
+        startUpdateBtn.disabled = true;
+
+        phaseIntro.classList.add("fading-out");
+        setTimeout(() => {
+          phaseIntro.classList.add("hidden");
+          phaseIntro.setAttribute("aria-hidden", "true");
+
+          phaseInstall.classList.remove("hidden");
+          phaseInstall.classList.add("fade-in");
+          phaseInstall.setAttribute("aria-hidden", "false");
+          startInstallFlow();
+        }, 360);
+      });
     })();
   </script>
 </body>
