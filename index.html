@@ -147,36 +147,6 @@
     /* =========================================
        FÁZE 1: INSTALACE + VYSKAKOVACÍ OPRAVY
        ========================================= */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 650;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      margin-bottom: 14px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-1);
-      box-shadow: 0 0 10px var(--accent-1);
-      animation: pulseDot 1.2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.55; }
-    }
-
     h1 {
       font-size: clamp(1.4rem, 5.2vw, 1.9rem);
       line-height: 1.24;
@@ -231,28 +201,8 @@
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-3), var(--accent-2), var(--accent-1));
-      background-size: 200% 100%;
-      animation: shimmerBar 2s linear infinite;
-      box-shadow: 0 0 18px rgba(255, 107, 157, 0.55);
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 16px;
-      border-radius: 50%;
-      background: #ffffff;
-      filter: blur(4px);
-      opacity: 0.75;
-    }
-
-    @keyframes shimmerBar {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      box-shadow: 0 0 14px rgba(255, 107, 157, 0.4);
     }
 
     /* Spotlight pódium: zde oprava nejdřív vyskočí velká a pak se zmenší dolů */
@@ -413,10 +363,7 @@
        FÁZE 2: VELKÉ VIZUÁLNÍ DÁRKY
        ========================================= */
     .celebrate-title {
-      background: linear-gradient(120deg, #ffffff 10%, #fbcfe8 55%, #c4b5fd 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #ffffff;
       text-align: center;
       margin-bottom: 8px;
     }
@@ -905,8 +852,8 @@
     .voucher-footer {
       padding: 12px 16px 16px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       text-align: center;
     }
 
@@ -940,15 +887,13 @@
       padding: 10px 18px;
       background: rgba(0, 0, 0, 0.25);
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .voucher-stamp {
-      color: #4ade80;
-      font-weight: 700;
-      font-family: system-ui, sans-serif;
+      color: #fbcfe8;
+      font-weight: 650;
     }
 
     /* Vizuální karta pro Dárek #2 (Tajemství naživo) */
@@ -1080,16 +1025,11 @@
   <main class="card">
     <!-- FÁZE 1: Simulace instalace s vyskakujícími a zmenšujícími se opravami -->
     <section id="phase-install" class="phase" aria-live="polite">
-      <div class="badge">
-        <span class="badge-dot" aria-hidden="true"></span>
-        <span>Systémová aktualizace</span>
-      </div>
-
       <h1>Instalace verze Dospělost 18.0</h1>
       <p class="subtitle">Příprava systému na novou životní etapu...</p>
 
       <div class="progress-header">
-        <span id="status-text" class="status-text">Inicializace instalačního balíčku...</span>
+        <span id="status-text" class="status-text">Spouštím instalaci...</span>
         <span id="percent-text" class="percent-text">0 %</span>
       </div>
 
@@ -1099,7 +1039,7 @@
 
       <!-- Zvýrazněná oprava, která nejdřív vyskočí a pak se zmenší do seznamu -->
       <div class="spotlight-stage" id="spotlight-stage">
-        <div class="spotlight-placeholder" id="spotlight-placeholder">Načítání novinek a vylepšení...</div>
+        <div class="spotlight-placeholder" id="spotlight-placeholder">Načítám změny...</div>
       </div>
 
       <div class="changelog-box">
@@ -1126,12 +1066,11 @@
           </div>
           <div class="gift-closed-content">
             <span class="gift-label">Dárek #1</span>
-            <span class="gift-cta">Klepni a rozbal ✨</span>
+            <span class="gift-cta">Klikni a rozbal</span>
           </div>
           <div class="gift-opened-summary">
-            <span class="opened-badge">✓ Rozbaleno</span>
             <span class="opened-title">Poukaz na VIP servis 🛠️</span>
-            <span class="opened-reopen">Zobrazit poukaz znovu</span>
+            <span class="opened-reopen">Zobrazit znovu</span>
           </div>
         </button>
 
@@ -1142,10 +1081,9 @@
           </div>
           <div class="gift-closed-content">
             <span class="gift-label">Dárek #2</span>
-            <span class="gift-cta">Klepni a rozbal ✨</span>
+            <span class="gift-cta">Klikni a rozbal</span>
           </div>
           <div class="gift-opened-summary">
-            <span class="opened-badge">✓ Rozbaleno</span>
             <span class="opened-title">Tajemství naživo ✨</span>
             <span class="opened-reopen">Zobrazit znovu</span>
           </div>
@@ -1153,7 +1091,6 @@
       </div>
 
       <div id="final-message" class="final-message" aria-live="polite">
-        <div class="final-hearts" aria-hidden="true">💖✨🥂</div>
         <p>Všechno nejlepší k 18. narozeninám! Užij si dnešní den naplno.</p>
         <p class="final-love">Miluju tě ❤️</p>
       </div>
@@ -1167,11 +1104,10 @@
 
       <!-- Obsah pro Dárek #1: VIP Poukaz -->
       <div id="modal-pane-1" class="modal-content-pane">
-        <div class="modal-kicker" id="modal-heading">Dárek #1 rozbalen 🎉</div>
-        <div class="voucher-card">
+        <div class="voucher-card" id="modal-heading">
           <div class="voucher-top">
-            <span class="voucher-brand">✦ VIP SERVISNÍ PASS</span>
-            <span class="voucher-edition">EDICE 18.0</span>
+            <span class="voucher-brand">VIP POUKAZ</span>
+            <span class="voucher-edition">18. narozeniny</span>
           </div>
           <div class="voucher-body">
             <div class="voucher-icon-badge" aria-hidden="true">💻</div>
@@ -1192,14 +1128,10 @@
               <span class="stat-label">Cena</span>
               <span class="stat-value">0 Kč</span>
             </div>
-            <div class="voucher-stat">
-              <span class="stat-label">Priorita</span>
-              <span class="stat-value">VIP ⚡</span>
-            </div>
           </div>
           <div class="voucher-serial">
-            <span>ID: #18-VIP-AJTAK</span>
-            <span class="voucher-stamp">✓ AKTIVNÍ NAVŽDY</span>
+            <span>Stačí kdykoliv napsat</span>
+            <span class="voucher-stamp">Tvůj ajťák ❤️</span>
           </div>
         </div>
         <button type="button" class="modal-action-btn" data-close-modal>Zpět k dárkům</button>
@@ -1207,7 +1139,6 @@
 
       <!-- Obsah pro Dárek #2: Tajemství naživo -->
       <div id="modal-pane-2" class="modal-content-pane">
-        <div class="modal-kicker">Dárek #2 rozbalen ✨</div>
         <div class="secret-card">
           <div class="secret-rings" aria-hidden="true">
             <span class="secret-ring"></span>
@@ -1218,10 +1149,6 @@
           <p class="secret-desc">
             Tenhle dárek se do kódu nevešel – dostaneš ho osobně, hned jak se uvidíme!
           </p>
-          <div class="secret-pills">
-            <span class="secret-pill">🎁 Překvapení mimo obrazovku</span>
-            <span class="secret-pill">💫 Předání osobně</span>
-          </div>
         </div>
         <button type="button" class="modal-action-btn" data-close-modal>Zpět k dárkům</button>
       </div>
@@ -1355,12 +1282,12 @@
 
       const TOTAL_DURATION_MS = 6400;
       const statusStages = [
-        { at: 0, text: "Inicializace instalačního balíčku..." },
-        { at: 15, text: "Aplikuji opravu věku..." },
-        { at: 38, text: "Odemykám nová práva..." },
-        { at: 62, text: "Konfiguruji VIP podporu..." },
-        { at: 84, text: "Finalizuji velký den..." },
-        { at: 100, text: "Instalace úspěšně dokončena!" }
+        { at: 0, text: "Spouštím instalaci..." },
+        { at: 15, text: "Mažu omezení do 18 let..." },
+        { at: 38, text: "Kontroluji věk..." },
+        { at: 62, text: "Připojuji tvého ajťáka..." },
+        { at: 84, text: "Ještě chvilku..." },
+        { at: 100, text: "Hotovo!" }
       ];
 
       const spotlightFixes = [
@@ -1368,28 +1295,24 @@
           popAt: 6,
           shrinkAt: 26,
           icon: "🛠️",
-          tag: "Oprava #1",
           text: "Opravena chyba: „Je mi teprve sedmnáct“"
         },
         {
           popAt: 29,
           shrinkAt: 49,
           icon: "🥂",
-          tag: "Funkce #2",
           text: "Odemčena plnoletost a legální přípitek"
         },
         {
           popAt: 52,
           shrinkAt: 72,
           icon: "💻",
-          tag: "Bonus #3",
           text: "Přidána neomezená podpora od tvého ajťáka"
         },
         {
           popAt: 75,
           shrinkAt: 94,
           icon: "🎉",
-          tag: "Finále #4",
           text: "Vše připraveno na tvůj velký den"
         }
       ].map((item, idx) => ({
@@ -1413,7 +1336,6 @@
         card.innerHTML = `
           <div class="spotlight-icon" aria-hidden="true">${fix.icon}</div>
           <div class="spotlight-meta">
-            <span class="spotlight-tag">${fix.tag}</span>
             <span class="spotlight-text">${fix.text}</span>
           </div>
         `;
@@ -1477,7 +1399,7 @@
         } else if (!installDone) {
           installDone = true;
           setTimeout(() => {
-            spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="font-style:normal;color:#4ade80;font-weight:700;">✅ Všechny aktualizace nainstalovány!</div>`;
+            spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="font-style:normal;color:#4ade80;font-weight:600;">Aktualizace je připravená!</div>`;
             setTimeout(switchToGiftsPhase, 450);
           }, 180);
         }
