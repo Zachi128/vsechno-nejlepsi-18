@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dospělost 18.0 | Všechno nejlepší!</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <style>
+    :root {
+      --bg-start: #1a1a2e;
+      --bg-end: #16213e;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.13);
+      --text-main: #f5f7ff;
+      --text-muted: #b8c1ec;
+      --accent-1: #ff6b9d;
+      --accent-2: #a855f7;
+      --accent-3: #38bdf8;
+      --success: #4ade80;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+    }
+
+    /* Jemné ambientní záře na pozadí */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow::before,
+    .bg-glow::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+    }
+
+    .bg-glow::before {
+      width: 280px;
+      height: 280px;
+      background: var(--accent-2);
+      top: -80px;
+      left: -60px;
+    }
+
+    .bg-glow::after {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-1);
+      bottom: -90px;
+      right: -70px;
+    }
+
+    /* Hlavní karta s glassmorphism efektem */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 36px 32px;
+      }
+    }
+
+    .phase {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .phase.hidden {
+      display: none;
+    }
+
+    .phase.fading-out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .phase.fade-in {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* FÁZE 1: Instalace */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px var(--accent-1);
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 5.2vw, 1.85rem);
+      line-height: 1.25;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .status-text {
+      color: var(--text-main);
+      font-weight: 500;
+      min-height: 1.3em;
+    }
+
+    .percent-text {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #f9a8d4;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent-2), var(--accent-1));
+      background-size: 200% 100%;
+      animation: shimmerBar 2.2s linear infinite;
+      box-shadow: 0 0 16px rgba(255, 107, 157, 0.45);
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .changelog-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .changelog-title {
+      font-size: 0.85rem;
+      font-weight: 650;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .changelog-item {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .changelog-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FÁZE 2: Dárky */
+    .celebrate-title {
+      background: linear-gradient(120deg, #ffffff 10%, #fbcfe8 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .celebrate-subtitle {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .gifts-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gift-box {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 18px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.22s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-box:not(.opened):hover,
+    .gift-box:not(.opened):focus-visible {
+      outline: none;
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(255, 107, 157, 0.7);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 26px rgba(168, 85, 247, 0.2);
+    }
+
+    .gift-box:not(.opened):active {
+      transform: scale(0.985);
+    }
+
+    .gift-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+
+    .gift-box:not(.opened):hover .gift-icon-wrap {
+      transform: rotate(-6deg) scale(1.06);
+    }
+
+    .gift-closed-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gift-label {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .gift-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Otevřený dárek */
+    .gift-box.opened {
+      cursor: default;
+      border-style: solid;
+      border-color: rgba(244, 114, 182, 0.55);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(255, 107, 157, 0.1));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      align-items: flex-start;
+      animation: giftPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-box.opened .gift-icon-wrap {
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.05);
+    }
+
+    @keyframes giftPop {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .gift-opened-content {
+      display: none;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #edf2ff;
+    }
+
+    .gift-box.opened .gift-closed-content {
+      display: none;
+    }
+
+    .gift-box.opened .gift-opened-content {
+      display: block;
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+
+    .gift-opened-content strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* FÁZE 3: Závěrečný vzkaz */
+    .final-message {
+      display: none;
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.16), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(255, 165, 203, 0.35);
+      box-shadow: 0 12px 32px rgba(255, 107, 157, 0.15);
+    }
+
+    .final-message.visible {
+      display: block;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .final-message p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #f8fafc;
+    }
+
+    .final-love {
+      margin-top: 8px;
+      font-size: 1.18rem !important;
+      font-weight: 800;
+      color: #fbcfe8 !important;
+      letter-spacing: 0.01em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- FÁZE 1: Simulace instalace -->
+    <section id="phase-install" class="phase" aria-live="polite">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Systémová aktualizace</span>
+      </div>
+
+      <h1>Instalace verze Dospělost 18.0</h1>
+      <p class="subtitle">Příprava systému na novou životní etapu...</p>
+
+      <div class="progress-header">
+        <span id="status-text" class="status-text">Inicializace instalačního balíčku...</span>
+        <span id="percent-text" class="percent-text">0 %</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="changelog-box">
+        <div class="changelog-title">Co je nového ve verzi 18.0:</div>
+        <ul class="changelog-list">
+          <li class="changelog-item" data-at="18">✅ Opravena chyba: „Je mi teprve sedmnáct“</li>
+          <li class="changelog-item" data-at="44">✅ Odemčena plnoletost a legální přípitek</li>
+          <li class="changelog-item" data-at="70">✅ Přidána neomezená podpora od tvého ajťáka</li>
+          <li class="changelog-item" data-at="92">✅ Vše připraveno na tvůj velký den</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FÁZE 2 & 3: Interaktivní dárky a závěrečné přání -->
+    <section id="phase-gifts" class="phase hidden" aria-hidden="true">
+      <h1 class="celebrate-title">Všechno nejlepší k 18! 🎉</h1>
+      <p class="subtitle celebrate-subtitle">Aktualizace proběhla úspěšně. Klikni na dárky a rozbal je:</p>
+
+      <div class="gifts-grid">
+        <button type="button" class="gift-box" id="gift-1" data-gift="1" aria-expanded="false">
+          <span class="gift-icon-wrap" aria-hidden="true">🎁</span>
+          <span class="gift-closed-content">
+            <span class="gift-label">Dárek #1</span>
+            <span class="gift-hint">Klepni pro rozbalení</span>
+          </span>
+          <span class="gift-opened-content">
+            <strong>Poukaz na VIP servisní služby 🛠️</strong> — Opravňuje tě k přednostní technické podpoře, opravám, čištění a jakékoliv IT pomoci od toho nejlepšího ajťáka, kterého znáš. Platnost neomezená, cena 0 Kč.
+          </span>
+        </button>
+
+        <button type="button" class="gift-box" id="gift-2" data-gift="2" aria-expanded="false">
+          <span class="gift-icon-wrap" aria-hidden="true">🎁</span>
+          <span class="gift-closed-content">
+            <span class="gift-label">Dárek #2</span>
+            <span class="gift-hint">Klepni pro rozbalení</span>
+          </span>
+          <span class="gift-opened-content">
+            <strong>Tajemství naživo ✨</strong> — Tenhle dárek se do kódu nevešel – dostaneš ho osobně, hned jak se uvidíme!
+          </span>
+        </button>
+      </div>
+
+      <div id="final-message" class="final-message" aria-live="polite">
+        <p>Všechno nejlepší k 18. narozeninám! Užij si dnešní den naplno.</p>
+        <p class="final-love">Miluju tě ❤️</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const phaseInstall = document.getElementById("phase-install");
+      const phaseGifts = document.getElementById("phase-gifts");
+      const progressFill = document.getElementById("progress-fill");
+      const progressWrap = document.getElementById("progress-bar-wrap");
+      const percentText = document.getElementById("percent-text");
+      const statusText = document.getElementById("status-text");
+      const changelogItems = Array.from(document.querySelectorAll(".changelog-item"));
+      const giftButtons = Array.from(document.querySelectorAll(".gift-box"));
+      const finalMessage = document.getElementById("final-message");
+
+      const TOTAL_DURATION_MS = 4600;
+      const statusStages = [
+        { at: 0, text: "Inicializace instalačního balíčku..." },
+        { at: 20, text: "Odstraňování starých omezení..." },
+        { at: 46, text: "Ověřování plnoletosti..." },
+        { at: 72, text: "Nahrávání VIP podpory..." },
+        { at: 92, text: "Dokončování instalace..." },
+        { at: 100, text: "Instalace úspěšně dokončena!" }
+      ];
+
+      function fireConfetti(options) {
+        if (typeof window.confetti === "function") {
+          window.confetti(options);
+        }
+      }
+
+      function launchCelebrationConfetti() {
+        fireConfetti({
+          particleCount: 85,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      }
+
+      function launchGiftConfetti(button) {
+        const rect = button.getBoundingClientRect();
+        const originX = (rect.left + rect.width / 2) / window.innerWidth;
+        const originY = (rect.top + rect.height / 2) / window.innerHeight;
+        fireConfetti({
+          particleCount: 65,
+          spread: 70,
+          origin: {
+            x: Math.min(Math.max(originX, 0.1), 0.9),
+            y: Math.min(Math.max(originY, 0.15), 0.85)
+          }
+        });
+      }
+
+      function launchFinaleConfetti() {
+        fireConfetti({
+          particleCount: 90,
+          angle: 60,
+          spread: 65,
+          origin: { x: 0.08, y: 0.7 }
+        });
+        fireConfetti({
+          particleCount: 90,
+          angle: 120,
+          spread: 65,
+          origin: { x: 0.92, y: 0.7 }
+        });
+        setTimeout(() => {
+          fireConfetti({
+            particleCount: 110,
+            spread: 100,
+            origin: { y: 0.55 }
+          });
+        }, 220);
+      }
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      let startTime = null;
+      let installDone = false;
+
+      function updateInstallProgress(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const rawProgress = Math.min(elapsed / TOTAL_DURATION_MS, 1);
+        const eased = easeInOutQuad(rawProgress);
+        const pct = Math.min(100, Math.round(eased * 100));
+
+        progressFill.style.width = (eased * 100).toFixed(2) + "%";
+        progressWrap.setAttribute("aria-valuenow", String(pct));
+        percentText.textContent = pct + " %";
+
+        for (let i = statusStages.length - 1; i >= 0; i--) {
+          if (pct >= statusStages[i].at) {
+            if (statusText.textContent !== statusStages[i].text) {
+              statusText.textContent = statusStages[i].text;
+            }
+            break;
+          }
+        }
+
+        changelogItems.forEach((item) => {
+          const threshold = Number(item.dataset.at);
+          if (pct >= threshold) {
+            item.classList.add("visible");
+          }
+        });
+
+        if (rawProgress < 1) {
+          requestAnimationFrame(updateInstallProgress);
+        } else if (!installDone) {
+          installDone = true;
+          setTimeout(switchToGiftsPhase, 420);
+        }
+      }
+
+      function switchToGiftsPhase() {
+        phaseInstall.classList.add("fading-out");
+        setTimeout(() => {
+          phaseInstall.classList.add("hidden");
+          phaseInstall.setAttribute("aria-hidden", "true");
+
+          phaseGifts.classList.remove("hidden");
+          phaseGifts.classList.add("fade-in");
+          phaseGifts.setAttribute("aria-hidden", "false");
+          launchCelebrationConfetti();
+        }, 400);
+      }
+
+      const openedGifts = new Set();
+      const giftIcons = {
+        "1": "💻",
+        "2": "🤫"
+      };
+
+      giftButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const giftId = button.dataset.gift;
+          if (openedGifts.has(giftId)) return;
+
+          openedGifts.add(giftId);
+          button.classList.add("opened");
+          button.setAttribute("aria-expanded", "true");
+          button.setAttribute("aria-disabled", "true");
+
+          const iconWrap = button.querySelector(".gift-icon-wrap");
+          if (iconWrap && giftIcons[giftId]) {
+            iconWrap.textContent = giftIcons[giftId];
+          }
+
+          launchGiftConfetti(button);
+
+          if (openedGifts.size === giftButtons.length) {
+            setTimeout(() => {
+              finalMessage.classList.add("visible");
+              launchFinaleConfetti();
+            }, 400);
+          }
+        });
+      });
+
+      requestAnimationFrame(updateInstallProgress);
+    })();
+  </script>
+</body>
+</html>
