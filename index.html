@@ -10,15 +10,12 @@
       --bg-start: #1a1a2e;
       --bg-end: #16213e;
       --card-bg: rgba(255, 255, 255, 0.06);
-      --card-border: rgba(255, 255, 255, 0.14);
-      --text-main: #f5f7ff;
-      --text-muted: #b8c1ec;
-      --accent-1: #ff6b9d;
-      --accent-2: #a855f7;
-      --accent-3: #38bdf8;
-      --gold-1: #fde68a;
-      --gold-2: #f59e0b;
-      --success: #4ade80;
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f4f5f7;
+      --text-muted: #a6b0cc;
+      --accent: #fb7185;
+      --accent-strong: #e11d48;
+      --gold: #fbbf24;
     }
 
     *, *::before, *::after {
@@ -33,7 +30,7 @@
       overflow-x: hidden;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text-main);
-      background: linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-end) 100%);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -43,78 +40,24 @@
       align-items: center;
       justify-content: center;
       padding: 20px 14px;
-      position: relative;
     }
 
-    /* Ambientní plátno s plovoucími částicemi a září */
-    #bg-particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .bg-glow::before,
-    .bg-glow::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.28;
-      animation: floatOrb 12s ease-in-out infinite alternate;
-    }
-
-    .bg-glow::before {
-      width: 300px;
-      height: 300px;
-      background: var(--accent-2);
-      top: -90px;
-      left: -70px;
-    }
-
-    .bg-glow::after {
-      width: 320px;
-      height: 320px;
-      background: var(--accent-1);
-      bottom: -100px;
-      right: -80px;
-      animation-delay: -6s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, 18px) scale(1.12); }
-    }
-
-    /* Hlavní skleněná karta */
+    /* Hlavní karta */
     .card {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
-      border-radius: 26px;
-      padding: 26px 18px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
     }
 
     @media (min-width: 480px) {
       .card {
-        padding: 36px 32px;
+        padding: 34px 32px;
       }
     }
 
@@ -124,23 +67,23 @@
 
     .phase.fading-out {
       opacity: 0;
-      transform: translateY(-12px) scale(0.97);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(-8px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
       pointer-events: none;
     }
 
     .phase.fade-in {
-      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.97);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
@@ -148,18 +91,19 @@
        FÁZE 1: INSTALACE + VYSKAKOVACÍ OPRAVY
        ========================================= */
     h1 {
-      font-size: clamp(1.4rem, 5.2vw, 1.9rem);
-      line-height: 1.24;
-      font-weight: 780;
+      font-size: clamp(1.38rem, 5.2vw, 1.82rem);
+      line-height: 1.25;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .progress-header {
@@ -173,148 +117,119 @@
 
     .status-text {
       color: var(--text-main);
-      font-weight: 550;
+      font-weight: 500;
       min-height: 1.3em;
     }
 
     .percent-text {
       font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #f9a8d4;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fda4af;
       flex-shrink: 0;
     }
 
     .progress-track {
-      position: relative;
       width: 100%;
-      height: 14px;
+      height: 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
       margin-bottom: 18px;
     }
 
     .progress-fill {
-      position: relative;
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
-      box-shadow: 0 0 14px rgba(255, 107, 157, 0.4);
+      background: linear-gradient(90deg, #f43f5e, #fb7185, #fbbf24);
     }
 
-    /* Spotlight pódium: zde oprava nejdřív vyskočí velká a pak se zmenší dolů */
+    /* Zvýrazněná karta opravy: vyskočí velká a pak se zmenší dolů do seznamu */
     .spotlight-stage {
       position: relative;
-      min-height: 98px;
+      min-height: 82px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 700px;
     }
 
     .spotlight-placeholder {
       font-size: 0.84rem;
-      color: rgba(184, 193, 236, 0.65);
+      color: rgba(166, 176, 204, 0.7);
       text-align: center;
-      font-style: italic;
     }
 
     .spotlight-card {
       width: 100%;
-      padding: 16px 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(255, 107, 157, 0.22));
-      border: 1px solid rgba(249, 168, 212, 0.55);
-      box-shadow: 0 14px 36px rgba(168, 85, 247, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       transform-origin: center bottom;
       will-change: transform, opacity;
     }
 
     .spotlight-card.entering {
-      animation: spotlightPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: spotlightPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .spotlight-card.shrinking {
-      animation: spotlightShrinkDown 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation: spotlightShrinkDown 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     @keyframes spotlightPopIn {
       0% {
         opacity: 0;
-        transform: translateY(16px) scale(0.72);
+        transform: translateY(12px) scale(0.84);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1.02);
+        transform: translateY(0) scale(1);
       }
     }
 
     @keyframes spotlightShrinkDown {
       0% {
         opacity: 1;
-        transform: translateY(0) scale(1.02);
+        transform: translateY(0) scale(1);
       }
       100% {
         opacity: 0;
-        transform: translateY(34px) scale(0.62);
+        transform: translateY(26px) scale(0.68);
       }
     }
 
     .spotlight-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
+      line-height: 1;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    .spotlight-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .spotlight-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #fde68a;
     }
 
     .spotlight-text {
-      font-size: 1.03rem;
-      font-weight: 700;
-      line-height: 1.35;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.38;
       color: #ffffff;
     }
 
-    /* Kompaktní seznam zmenšených oprav */
+    /* Seznam pod progress barem */
     .changelog-box {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
       padding: 14px 15px;
     }
 
     .changelog-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
@@ -323,47 +238,40 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      min-height: 112px;
+      gap: 7px;
+      min-height: 110px;
     }
 
     .changelog-item {
       font-size: 0.87rem;
-      line-height: 1.4;
+      line-height: 1.42;
       color: #e2e8f0;
       padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      opacity: 0;
-      transform: translateY(-10px) scale(0.92);
-      transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
       display: none;
     }
 
     .changelog-item.visible {
       display: block;
-      animation: settleIntoList 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: settleIntoList 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes settleIntoList {
       0% {
         opacity: 0;
-        transform: translateY(-14px) scale(1.06);
-        background: rgba(244, 114, 182, 0.18);
+        transform: translateY(-10px) scale(1.04);
       }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        background: rgba(255, 255, 255, 0.04);
       }
     }
 
     /* =========================================
-       FÁZE 2: VELKÉ VIZUÁLNÍ DÁRKY
+       FÁZE 2: VELKÉ DÁRKY
        ========================================= */
     .celebrate-title {
-      color: #ffffff;
       text-align: center;
       margin-bottom: 8px;
     }
@@ -376,7 +284,7 @@
     .gifts-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 420px) {
@@ -386,161 +294,90 @@
     }
 
     .gift-box {
-      position: relative;
       width: 100%;
-      min-height: 205px;
+      min-height: 200px;
       font-family: inherit;
       color: inherit;
-      background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.14), rgba(255, 255, 255, 0.03));
-      border: 2px dashed rgba(255, 255, 255, 0.32);
-      border-radius: 22px;
-      padding: 22px 16px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 24px 16px 20px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 14px;
-      overflow: hidden;
+      gap: 12px;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    /* Jemný odlesk přes zabalený dárek */
-    .gift-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.1) 50%, transparent 75%);
-      transform: translateX(-100%);
-      transition: transform 0.6s ease;
-      pointer-events: none;
-    }
-
-    .gift-box:not(.opened):hover::before {
-      transform: translateX(100%);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .gift-box:not(.opened):hover,
     .gift-box:not(.opened):focus-visible {
       outline: none;
-      transform: translateY(-4px) scale(1.02);
-      border-color: rgba(255, 107, 157, 0.85);
-      box-shadow: 0 18px 38px rgba(168, 85, 247, 0.28), 0 0 24px rgba(255, 107, 157, 0.2);
+      transform: translateY(-3px);
+      border-color: rgba(251, 113, 133, 0.8);
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
     }
 
     .gift-box:not(.opened):active {
-      transform: scale(0.97);
-    }
-
-    /* Velká vizuální dárková krabice nakreslená v CSS */
-    .gift-visual {
-      position: relative;
-      width: 96px;
-      height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: giftFloat 3s ease-in-out infinite;
-    }
-
-    .gift-box[data-gift="2"] .gift-visual {
-      animation-delay: -1.5s;
-    }
-
-    @keyframes giftFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
-    }
-
-    .gift-box:not(.opened):hover .gift-visual {
-      animation: giftWiggle 0.45s ease-in-out infinite;
-    }
-
-    @keyframes giftWiggle {
-      0%, 100% { transform: rotate(0deg) scale(1.06); }
-      25% { transform: rotate(-5deg) scale(1.08); }
-      75% { transform: rotate(5deg) scale(1.08); }
-    }
-
-    .gift-aura {
-      position: absolute;
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 107, 157, 0.45), transparent 70%);
-      filter: blur(8px);
-      z-index: 0;
-    }
-
-    .gift-box[data-gift="2"] .gift-aura {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), transparent 70%);
+      transform: scale(0.98);
     }
 
     .gift-emoji-big {
-      position: relative;
-      z-index: 1;
-      font-size: 4.1rem;
+      font-size: 4rem;
       line-height: 1;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+      transition: transform 0.25s ease;
+    }
+
+    .gift-box:not(.opened):hover .gift-emoji-big {
+      transform: scale(1.08) rotate(-4deg);
     }
 
     .gift-closed-content {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .gift-label {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.1rem;
+      font-weight: 700;
       color: #ffffff;
-      letter-spacing: -0.01em;
     }
 
-    .gift-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 650;
-      color: #fbcfe8;
-      background: rgba(255, 107, 157, 0.18);
-      border: 1px solid rgba(255, 107, 157, 0.35);
+    .gift-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
-    /* Stav po rozbalení dárku */
+    /* Rozbalený box */
     .gift-box.opened {
       border-style: solid;
-      border-color: rgba(244, 114, 182, 0.6);
-      background: linear-gradient(145deg, rgba(168, 85, 247, 0.18), rgba(255, 107, 157, 0.12));
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .gift-box.opened:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 36px rgba(244, 114, 182, 0.25);
-    }
-
-    .gift-box.opened .gift-visual {
-      animation: none;
+      border-color: rgba(251, 113, 133, 0.72);
     }
 
     .gift-box.opened .gift-emoji-big {
-      font-size: 3.5rem;
+      font-size: 3.3rem;
     }
 
     .gift-opened-summary {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .gift-box.opened .gift-closed-content {
@@ -549,36 +386,19 @@
 
     .gift-box.opened .gift-opened-summary {
       display: flex;
-      animation: fadeSlideUp 0.4s ease forwards;
-    }
-
-    .opened-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #bbf7d0;
-      background: rgba(74, 222, 128, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.4);
+      animation: fadeSlideUp 0.35s ease forwards;
     }
 
     .opened-title {
-      font-size: 1rem;
-      font-weight: 750;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: #ffffff;
       line-height: 1.3;
     }
 
     .opened-reopen {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      font-size: 0.8rem;
+      color: #fda4af;
     }
 
     /* =========================================
@@ -586,54 +406,34 @@
        ========================================= */
     .final-message {
       display: none;
-      margin-top: 22px;
-      padding: 22px 18px;
-      border-radius: 20px;
+      margin-top: 20px;
+      padding: 20px 18px;
+      border-radius: 16px;
       text-align: center;
-      background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(168, 85, 247, 0.2));
-      border: 1px solid rgba(255, 165, 203, 0.45);
-      box-shadow: 0 16px 40px rgba(255, 107, 157, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      position: relative;
-      overflow: hidden;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
     }
 
     .final-message.visible {
       display: block;
-      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .final-hearts {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-      animation: heartbeat 1.5s ease-in-out infinite;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.14); }
-      45% { transform: scale(1); }
-      65% { transform: scale(1.1); }
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .final-message p {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       line-height: 1.6;
       color: #f8fafc;
     }
 
     .final-love {
       margin-top: 8px;
-      font-size: 1.28rem !important;
-      font-weight: 850;
-      background: linear-gradient(90deg, #fff, #fbcfe8, #fde68a);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent !important;
-      letter-spacing: 0.01em;
+      font-size: 1.18rem !important;
+      font-weight: 750;
+      color: #fecdd3 !important;
     }
 
     /* =========================================
-       VYSKAKOVACÍ OKNA (MODALY) PRO DÁRKY
+       VYSKAKOVACÍ OKNA (MODALY)
        ========================================= */
     .modal-overlay {
       position: fixed;
@@ -643,12 +443,12 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(10, 12, 26, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(10, 12, 24, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
 
     .modal-overlay.open {
@@ -659,21 +459,21 @@
     .modal-window {
       position: relative;
       width: 100%;
-      max-width: 470px;
+      max-width: 450px;
       max-height: 92dvh;
       overflow-y: auto;
-      border-radius: 26px;
-      background: linear-gradient(160deg, rgba(29, 32, 62, 0.96), rgba(20, 26, 52, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 45px rgba(168, 85, 247, 0.25);
-      padding: 24px 18px 22px;
-      transform: scale(0.86) translateY(20px);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 22px;
+      background: #19213c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      padding: 22px 18px 18px;
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @media (min-width: 480px) {
       .modal-window {
-        padding: 28px 26px 24px;
+        padding: 26px 24px 22px;
       }
     }
 
@@ -683,27 +483,25 @@
 
     .modal-close-x {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 36px;
-      height: 36px;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      font-size: 1.1rem;
-      line-height: 1;
+      font-size: 1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease, transform 0.2s ease;
       z-index: 5;
+      transition: background-color 0.2s ease;
     }
 
     .modal-close-x:hover {
       background: rgba(255, 255, 255, 0.18);
-      transform: rotate(90deg);
     }
 
     .modal-content-pane {
@@ -714,299 +512,199 @@
       display: block;
     }
 
-    .modal-kicker {
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #f9a8d4;
-      margin-bottom: 12px;
-    }
-
-    /* Vizuální VIP Poukaz (Dárek #1) */
-    .voucher-card {
-      position: relative;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #251d47 0%, #1b254b 55%, #2b1a3d 100%);
-      border: 1.5px solid rgba(253, 230, 138, 0.55);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(245, 158, 11, 0.12);
+    /* =========================================
+       DÁREK #1: TIŠTĚNÝ VIP POUKAZ (KRÉMOVÝ KUPÓN)
+       ========================================= */
+    .paper-voucher {
+      margin-top: 12px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: #faf6ee;
+      color: #1a1f36;
       overflow: hidden;
-      margin-bottom: 18px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      border: 1px solid #eadfcd;
     }
 
-    /* Holografický odlesk přes poukaz */
-    .voucher-card::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -60%;
-      width: 60%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-      transform: rotate(22deg);
-      animation: holoSweep 4.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes holoSweep {
-      0%, 20% { transform: translateX(-120%) rotate(22deg); }
-      55%, 100% { transform: translateX(380%) rotate(22deg); }
-    }
-
-    .voucher-top {
+    .paper-voucher-top {
+      background: #141a31;
+      color: #faf6ee;
       padding: 14px 18px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(255, 107, 157, 0.22));
-      border-bottom: 1px solid rgba(253, 230, 138, 0.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      border-bottom: 3px solid #e11d48;
     }
 
-    .voucher-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .paper-brand {
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 750;
       letter-spacing: 0.08em;
-      color: var(--gold-1);
       text-transform: uppercase;
+      color: #fbbf24;
     }
 
-    .voucher-edition {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(253, 230, 138, 0.18);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      color: #fef3c7;
+    .paper-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #cbd5e1;
     }
 
-    .voucher-body {
-      padding: 20px 18px 16px;
+    .paper-voucher-body {
+      padding: 22px 18px 18px;
       text-align: center;
     }
 
-    .voucher-icon-badge {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(253, 230, 138, 0.2), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2);
+    .paper-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
     }
 
-    .voucher-title {
-      font-size: 1.24rem;
-      font-weight: 850;
+    .paper-title {
+      font-size: 1.22rem;
+      font-weight: 800;
       line-height: 1.3;
-      background: linear-gradient(90deg, #ffffff, #fde68a, #fbcfe8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #111827;
       margin-bottom: 10px;
     }
 
-    .voucher-desc {
+    .paper-desc {
       font-size: 0.92rem;
-      line-height: 1.55;
-      color: #e2e8f0;
+      line-height: 1.56;
+      color: #374151;
     }
 
-    /* Oddělovací perforovaná čára jako na skutečném kupónu */
-    .voucher-divider {
+    /* Výseky na bocích papírového lístku */
+    .paper-cut {
       position: relative;
-      height: 20px;
+      height: 18px;
       display: flex;
       align-items: center;
     }
 
-    .voucher-divider::before,
-    .voucher-divider::after {
+    .paper-cut::before,
+    .paper-cut::after {
       content: "";
       position: absolute;
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #171a36;
-      border: 1.5px solid rgba(253, 230, 138, 0.45);
+      background: #19213c;
     }
 
-    .voucher-divider::before { left: -10px; }
-    .voucher-divider::after { right: -10px; }
+    .paper-cut::before { left: -9px; }
+    .paper-cut::after { right: -9px; }
 
-    .voucher-dashed {
+    .paper-dashed {
       width: 100%;
-      margin: 0 14px;
-      border-top: 2px dashed rgba(253, 230, 138, 0.35);
+      margin: 0 16px;
+      border-top: 2px dashed #d6cbb5;
     }
 
-    .voucher-footer {
-      padding: 12px 16px 16px;
+    .paper-details {
+      padding: 10px 18px 16px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .paper-detail-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1eadc;
       text-align: center;
     }
 
-    .voucher-stat {
-      padding: 8px 6px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .stat-label {
+    .paper-detail-label {
       display: block;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: #6b7280;
       margin-bottom: 2px;
     }
 
-    .stat-value {
+    .paper-detail-val {
       display: block;
-      font-size: clamp(0.72rem, 2.8vw, 0.84rem);
+      font-size: 0.9rem;
       font-weight: 800;
-      color: #fde68a;
+      color: #111827;
     }
 
-    .voucher-serial {
+    .paper-voucher-foot {
+      padding: 10px 18px 14px;
+      border-top: 1px solid #eadfcd;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 18px;
-      background: rgba(0, 0, 0, 0.25);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: #6b7280;
     }
 
-    .voucher-stamp {
-      color: #fbcfe8;
-      font-weight: 650;
+    .paper-sign {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #be123c;
+      font-weight: 600;
     }
 
-    /* Vizuální karta pro Dárek #2 (Tajemství naživo) */
+    /* =========================================
+       DÁREK #2: OSOBNÍ KARTA TAJEMSTVÍ
+       ========================================= */
     .secret-card {
-      position: relative;
-      border-radius: 20px;
-      padding: 26px 20px 22px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 28px 20px 24px;
       text-align: center;
-      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.14) 55%, rgba(15, 23, 42, 0.85));
-      border: 1.5px solid rgba(125, 211, 252, 0.5);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(56, 189, 248, 0.12);
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .secret-rings {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .secret-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1.5px solid rgba(125, 211, 252, 0.45);
-      animation: rippleRing 2.6s ease-out infinite;
-    }
-
-    .secret-ring:nth-child(2) {
-      animation-delay: 1.3s;
-    }
-
-    @keyframes rippleRing {
-      0% { transform: scale(0.7); opacity: 0.9; }
-      100% { transform: scale(1.45); opacity: 0; }
+      background: linear-gradient(165deg, #212a4d 0%, #171e38 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .secret-icon {
-      position: relative;
-      z-index: 1;
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.3));
-      border: 1px solid rgba(186, 230, 253, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+      font-size: 3.3rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: block;
     }
 
     .secret-title {
-      font-size: 1.3rem;
-      font-weight: 850;
+      font-size: 1.28rem;
+      font-weight: 750;
+      color: #ffffff;
       margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, #bae6fd, #e9d5ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
 
     .secret-desc {
       font-size: 0.96rem;
       line-height: 1.6;
-      color: #edf2ff;
-      margin-bottom: 16px;
-    }
-
-    .secret-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .secret-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #dbe2f2;
     }
 
     .modal-action-btn {
       width: 100%;
       padding: 13px 18px;
-      border-radius: 14px;
+      border-radius: 12px;
       border: none;
       font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 750;
+      font-size: 0.95rem;
+      font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      box-shadow: 0 10px 24px rgba(255, 107, 157, 0.32);
+      background: var(--accent-strong);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .modal-action-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(255, 107, 157, 0.45);
+      background: #be123c;
     }
 
     .modal-action-btn:active {
-      transform: scale(0.985);
+      transform: scale(0.99);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1019,11 +717,8 @@
   </style>
 </head>
 <body>
-  <canvas id="bg-particles" aria-hidden="true"></canvas>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <main class="card">
-    <!-- FÁZE 1: Simulace instalace s vyskakujícími a zmenšujícími se opravami -->
+    <!-- FÁZE 1: Instalace verze Dospělost 18.0 -->
     <section id="phase-install" class="phase" aria-live="polite">
       <h1>Instalace verze Dospělost 18.0</h1>
       <p class="subtitle">Příprava systému na novou životní etapu...</p>
@@ -1037,7 +732,7 @@
         <div id="progress-fill" class="progress-fill"></div>
       </div>
 
-      <!-- Zvýrazněná oprava, která nejdřív vyskočí a pak se zmenší do seznamu -->
+      <!-- Zvýrazněná oprava, která vyskočí a pak se zmenší dolů do seznamu -->
       <div class="spotlight-stage" id="spotlight-stage">
         <div class="spotlight-placeholder" id="spotlight-placeholder">Načítám změny...</div>
       </div>
@@ -1060,33 +755,27 @@
 
       <div class="gifts-grid">
         <button type="button" class="gift-box" id="gift-1" data-gift="1" aria-expanded="false">
-          <div class="gift-visual" aria-hidden="true">
-            <div class="gift-aura"></div>
-            <span class="gift-emoji-big" id="gift-icon-1">🎁</span>
-          </div>
-          <div class="gift-closed-content">
+          <span class="gift-emoji-big" id="gift-icon-1" aria-hidden="true">🎁</span>
+          <span class="gift-closed-content">
             <span class="gift-label">Dárek #1</span>
-            <span class="gift-cta">Klikni a rozbal</span>
-          </div>
-          <div class="gift-opened-summary">
+            <span class="gift-hint">Klikni a rozbal</span>
+          </span>
+          <span class="gift-opened-summary">
             <span class="opened-title">Poukaz na VIP servis 🛠️</span>
             <span class="opened-reopen">Zobrazit znovu</span>
-          </div>
+          </span>
         </button>
 
         <button type="button" class="gift-box" id="gift-2" data-gift="2" aria-expanded="false">
-          <div class="gift-visual" aria-hidden="true">
-            <div class="gift-aura"></div>
-            <span class="gift-emoji-big" id="gift-icon-2">🎁</span>
-          </div>
-          <div class="gift-closed-content">
+          <span class="gift-emoji-big" id="gift-icon-2" aria-hidden="true">🎁</span>
+          <span class="gift-closed-content">
             <span class="gift-label">Dárek #2</span>
-            <span class="gift-cta">Klikni a rozbal</span>
-          </div>
-          <div class="gift-opened-summary">
+            <span class="gift-hint">Klikni a rozbal</span>
+          </span>
+          <span class="gift-opened-summary">
             <span class="opened-title">Tajemství naživo ✨</span>
             <span class="opened-reopen">Zobrazit znovu</span>
-          </div>
+          </span>
         </button>
       </div>
 
@@ -1097,54 +786,50 @@
     </section>
   </main>
 
-  <!-- Vyskakovací okno (Modal) pro detail rozbaleného dárku -->
-  <div id="gift-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-heading">
+  <!-- Samostatné vyskakovací okno (Modal) pro rozbalený dárek -->
+  <div id="gift-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title-1">
     <div class="modal-window">
       <button type="button" class="modal-close-x" id="modal-close-x" aria-label="Zavřít okno">✕</button>
 
-      <!-- Obsah pro Dárek #1: VIP Poukaz -->
+      <!-- DÁREK #1: Poukaz -->
       <div id="modal-pane-1" class="modal-content-pane">
-        <div class="voucher-card" id="modal-heading">
-          <div class="voucher-top">
-            <span class="voucher-brand">VIP POUKAZ</span>
-            <span class="voucher-edition">18. narozeniny</span>
+        <div class="paper-voucher">
+          <div class="paper-voucher-top">
+            <span class="paper-brand">VIP POUKAZ</span>
+            <span class="paper-no">18. NAROZENINY</span>
           </div>
-          <div class="voucher-body">
-            <div class="voucher-icon-badge" aria-hidden="true">💻</div>
-            <h2 class="voucher-title">Poukaz na VIP servisní služby 🛠️</h2>
-            <p class="voucher-desc">
+          <div class="paper-voucher-body">
+            <span class="paper-icon" aria-hidden="true">💻</span>
+            <h2 class="paper-title" id="modal-title-1">Poukaz na VIP servisní služby 🛠️</h2>
+            <p class="paper-desc">
               Opravňuje tě k přednostní technické podpoře, opravám, čištění a jakékoliv IT pomoci od toho nejlepšího ajťáka, kterého znáš.
             </p>
           </div>
-          <div class="voucher-divider" aria-hidden="true">
-            <div class="voucher-dashed"></div>
+          <div class="paper-cut" aria-hidden="true">
+            <div class="paper-dashed"></div>
           </div>
-          <div class="voucher-footer">
-            <div class="voucher-stat">
-              <span class="stat-label">Platnost</span>
-              <span class="stat-value">Neomezená</span>
+          <div class="paper-details">
+            <div class="paper-detail-box">
+              <span class="paper-detail-label">Platnost</span>
+              <span class="paper-detail-val">Neomezená</span>
             </div>
-            <div class="voucher-stat">
-              <span class="stat-label">Cena</span>
-              <span class="stat-value">0 Kč</span>
+            <div class="paper-detail-box">
+              <span class="paper-detail-label">Cena</span>
+              <span class="paper-detail-val">0 Kč</span>
             </div>
           </div>
-          <div class="voucher-serial">
+          <div class="paper-voucher-foot">
             <span>Stačí kdykoliv napsat</span>
-            <span class="voucher-stamp">Tvůj ajťák ❤️</span>
+            <span class="paper-sign">Tvůj ajťák ❤️</span>
           </div>
         </div>
         <button type="button" class="modal-action-btn" data-close-modal>Zpět k dárkům</button>
       </div>
 
-      <!-- Obsah pro Dárek #2: Tajemství naživo -->
+      <!-- DÁREK #2: Tajemství naživo -->
       <div id="modal-pane-2" class="modal-content-pane">
         <div class="secret-card">
-          <div class="secret-rings" aria-hidden="true">
-            <span class="secret-ring"></span>
-            <span class="secret-ring"></span>
-            <div class="secret-icon">🤫</div>
-          </div>
+          <span class="secret-icon" aria-hidden="true">🤫</span>
           <h2 class="secret-title">Tajemství naživo ✨</h2>
           <p class="secret-desc">
             Tenhle dárek se do kódu nevešel – dostaneš ho osobně, hned jak se uvidíme!
@@ -1157,74 +842,6 @@
 
   <script>
     (function () {
-      /* 1. Jemné plovoucí částice na pozadí */
-      const canvas = document.getElementById("bg-particles");
-      const ctx = canvas.getContext("2d");
-      let particles = [];
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function initParticles() {
-        const count = window.innerWidth < 480 ? 24 : 38;
-        const colors = [
-          "rgba(255, 107, 157, 0.55)",
-          "rgba(168, 85, 247, 0.5)",
-          "rgba(56, 189, 248, 0.45)",
-          "rgba(253, 230, 138, 0.45)"
-        ];
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          r: 1.2 + Math.random() * 2.4,
-          vx: (Math.random() - 0.5) * 0.28,
-          vy: -0.15 - Math.random() * 0.35,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          alphaPhase: Math.random() * Math.PI * 2
-        }));
-      }
-
-      function animateParticles() {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alphaPhase += 0.02;
-
-          if (p.y < -10) {
-            p.y = window.innerHeight + 10;
-            p.x = Math.random() * window.innerWidth;
-          }
-          if (p.x < -10) p.x = window.innerWidth + 10;
-          if (p.x > window.innerWidth + 10) p.x = -10;
-
-          const glow = 0.45 + 0.55 * Math.sin(p.alphaPhase);
-          ctx.globalAlpha = glow;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(animateParticles);
-      }
-
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      resizeCanvas();
-      initParticles();
-      window.addEventListener("resize", () => {
-        resizeCanvas();
-        initParticles();
-      });
-      if (!prefersReducedMotion) {
-        requestAnimationFrame(animateParticles);
-      }
-
-      /* 2. Konfety helpery */
       function fireConfetti(options) {
         if (typeof window.confetti === "function") {
           window.confetti(options);
@@ -1233,43 +850,42 @@
 
       function launchCelebrationConfetti() {
         fireConfetti({
-          particleCount: 95,
-          spread: 80,
-          origin: { y: 0.58 }
+          particleCount: 85,
+          spread: 75,
+          origin: { y: 0.6 }
         });
       }
 
       function launchGiftConfetti() {
         fireConfetti({
-          particleCount: 75,
-          spread: 75,
+          particleCount: 70,
+          spread: 70,
           origin: { x: 0.5, y: 0.5 }
         });
       }
 
       function launchFinaleConfetti() {
         fireConfetti({
-          particleCount: 95,
+          particleCount: 85,
           angle: 60,
-          spread: 68,
-          origin: { x: 0.08, y: 0.72 }
+          spread: 65,
+          origin: { x: 0.1, y: 0.72 }
         });
         fireConfetti({
-          particleCount: 95,
+          particleCount: 85,
           angle: 120,
-          spread: 68,
-          origin: { x: 0.92, y: 0.72 }
+          spread: 65,
+          origin: { x: 0.9, y: 0.72 }
         });
         setTimeout(() => {
           fireConfetti({
-            particleCount: 120,
-            spread: 105,
-            origin: { y: 0.52 }
+            particleCount: 100,
+            spread: 95,
+            origin: { y: 0.55 }
           });
-        }, 230);
+        }, 220);
       }
 
-      /* 3. Fáze 1: Instalace s vyskakujícími a zmenšujícími se opravami */
       const phaseInstall = document.getElementById("phase-install");
       const phaseGifts = document.getElementById("phase-gifts");
       const progressFill = document.getElementById("progress-fill");
@@ -1280,7 +896,7 @@
       const spotlightPlaceholder = document.getElementById("spotlight-placeholder");
       const changelogItems = Array.from(document.querySelectorAll(".changelog-item"));
 
-      const TOTAL_DURATION_MS = 6400;
+      const TOTAL_DURATION_MS = 6200;
       const statusStages = [
         { at: 0, text: "Spouštím instalaci..." },
         { at: 15, text: "Mažu omezení do 18 let..." },
@@ -1334,10 +950,8 @@
         const card = document.createElement("div");
         card.className = "spotlight-card entering";
         card.innerHTML = `
-          <div class="spotlight-icon" aria-hidden="true">${fix.icon}</div>
-          <div class="spotlight-meta">
-            <span class="spotlight-text">${fix.text}</span>
-          </div>
+          <span class="spotlight-icon" aria-hidden="true">${fix.icon}</span>
+          <span class="spotlight-text">${fix.text}</span>
         `;
         spotlightStage.appendChild(card);
         activeSpotlightEl = card;
@@ -1352,13 +966,13 @@
           setTimeout(() => {
             if (elToShrink.parentNode) elToShrink.remove();
             if (activeSpotlightEl === elToShrink) activeSpotlightEl = null;
-          }, 400);
+          }, 380);
         }
         setTimeout(() => {
           if (targetListItem) {
             targetListItem.classList.add("visible");
           }
-        }, 160);
+        }, 150);
       }
 
       let startTime = null;
@@ -1399,8 +1013,8 @@
         } else if (!installDone) {
           installDone = true;
           setTimeout(() => {
-            spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="font-style:normal;color:#4ade80;font-weight:600;">Aktualizace je připravená!</div>`;
-            setTimeout(switchToGiftsPhase, 450);
+            spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#86efac;font-weight:600;">Aktualizace je připravená!</div>`;
+            setTimeout(switchToGiftsPhase, 420);
           }, 180);
         }
       }
@@ -1415,10 +1029,9 @@
           phaseGifts.classList.add("fade-in");
           phaseGifts.setAttribute("aria-hidden", "false");
           launchCelebrationConfetti();
-        }, 400);
+        }, 380);
       }
 
-      /* 4. Fáze 2 & 3: Velké dárky + vyskakovací okno + závěrečný vzkaz */
       const giftButtons = Array.from(document.querySelectorAll(".gift-box"));
       const giftModal = document.getElementById("gift-modal");
       const modalCloseX = document.getElementById("modal-close-x");
