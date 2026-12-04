@@ -145,10 +145,10 @@
       background: linear-gradient(90deg, #f43f5e, #fb7185, #fbbf24);
     }
 
-    /* Zvýrazněná karta opravy: vyskočí velká a pak se zmenší dolů do seznamu */
+    /* Zvýrazněná karta opravy: vyskočí velká a po odkliknutí se zmenší dolů do seznamu */
     .spotlight-stage {
       position: relative;
-      min-height: 82px;
+      min-height: 122px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -156,8 +156,8 @@
     }
 
     .spotlight-placeholder {
-      font-size: 0.84rem;
-      color: rgba(166, 176, 204, 0.7);
+      font-size: 0.86rem;
+      color: rgba(166, 176, 204, 0.78);
       text-align: center;
     }
 
@@ -166,14 +166,51 @@
       padding: 15px 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-left: 4px solid var(--accent);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       display: flex;
-      align-items: center;
-      gap: 13px;
+      flex-direction: column;
+      gap: 12px;
       transform-origin: center bottom;
       will-change: transform, opacity;
+    }
+
+    .spotlight-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spotlight-btn {
+      align-self: flex-end;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-strong);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, transform 0.14s ease;
+    }
+
+    @media (min-width: 440px) {
+      .spotlight-btn {
+        width: auto;
+      }
+    }
+
+    .spotlight-btn:hover {
+      background: #be123c;
+    }
+
+    .spotlight-btn:active {
+      transform: scale(0.98);
     }
 
     .spotlight-card.entering {
@@ -527,13 +564,14 @@
     }
 
     .paper-voucher-top {
-      background: #141a31;
+      background: linear-gradient(135deg, #003791 0%, #0b2259 100%);
       color: #faf6ee;
       padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 3px solid #e11d48;
+      border-bottom: 3px solid #00a8ff;
+      box-shadow: 0 2px 10px rgba(0, 168, 255, 0.25);
     }
 
     .paper-brand {
@@ -541,13 +579,20 @@
       font-weight: 750;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fbbf24;
+      color: #ffffff;
     }
 
-    .paper-no {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #cbd5e1;
+    .ps-symbols {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ps-console-svg {
+      width: 148px;
+      height: 54px;
+      margin: 0 auto 12px;
+      display: block;
     }
 
     .paper-voucher-body {
@@ -761,7 +806,7 @@
             <span class="gift-hint">Klikni a rozbal</span>
           </span>
           <span class="gift-opened-summary">
-            <span class="opened-title">Poukaz na VIP servis 🛠️</span>
+            <span class="opened-title">Poukaz na servis PS4 🎮</span>
             <span class="opened-reopen">Zobrazit znovu</span>
           </span>
         </button>
@@ -791,18 +836,30 @@
     <div class="modal-window">
       <button type="button" class="modal-close-x" id="modal-close-x" aria-label="Zavřít okno">✕</button>
 
-      <!-- DÁREK #1: Poukaz -->
+      <!-- DÁREK #1: Poukaz na vyčištění a servis PS4 -->
       <div id="modal-pane-1" class="modal-content-pane">
         <div class="paper-voucher">
           <div class="paper-voucher-top">
-            <span class="paper-brand">VIP POUKAZ</span>
-            <span class="paper-no">18. NAROZENINY</span>
+            <span class="paper-brand">PS4 SERVISNÍ POUKAZ</span>
+            <span class="ps-symbols" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><polygon points="8,2 14.5,13.5 1.5,13.5" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#f87171" stroke-width="2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><line x1="3" y1="3" x2="13" y2="13" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><line x1="13" y1="3" x2="3" y2="13" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2.8" y="2.8" width="10.4" height="10.4" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
           </div>
           <div class="paper-voucher-body">
-            <span class="paper-icon" aria-hidden="true">💻</span>
-            <h2 class="paper-title" id="modal-title-1">Poukaz na VIP servisní služby 🛠️</h2>
+            <!-- Silueta PS4 s modrým LED pruhem -->
+            <svg class="ps-console-svg" viewBox="0 0 160 58" fill="none" aria-hidden="true">
+              <ellipse cx="80" cy="52" rx="64" ry="4" fill="#d9d0be" />
+              <polygon points="24,14 144,14 134,30 14,30" fill="#1e293b" />
+              <polygon points="14,32 134,32 126,46 6,46" fill="#0f172a" />
+              <line x1="16" y1="31" x2="133" y2="31" stroke="#00a8ff" stroke-width="2.4" stroke-linecap="round" />
+              <text x="108" y="25" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="0.08em">PS4</text>
+            </svg>
+            <h2 class="paper-title" id="modal-title-1">Poukaz na vyčištění a servis PS4 🛠️</h2>
             <p class="paper-desc">
-              Opravňuje tě k přednostní technické podpoře, opravám, čištění a jakékoliv IT pomoci od toho nejlepšího ajťáka, kterého znáš.
+              Opravňuje tě ke kompletnímu vyčištění tvojí PS4 od prachu, péči o tichý chod (ať nehučí jak letadlo) a jakékoliv další technické pomoci od toho nejlepšího ajťáka, kterého znáš.
             </p>
           </div>
           <div class="paper-cut" aria-hidden="true">
@@ -819,7 +876,7 @@
             </div>
           </div>
           <div class="paper-voucher-foot">
-            <span>Stačí kdykoliv napsat</span>
+            <span>Pro tichou a čistou PS4</span>
             <span class="paper-sign">Tvůj ajťák ❤️</span>
           </div>
         </div>
@@ -896,127 +953,159 @@
       const spotlightPlaceholder = document.getElementById("spotlight-placeholder");
       const changelogItems = Array.from(document.querySelectorAll(".changelog-item"));
 
-      const TOTAL_DURATION_MS = 6200;
-      const statusStages = [
-        { at: 0, text: "Spouštím instalaci..." },
-        { at: 15, text: "Mažu omezení do 18 let..." },
-        { at: 38, text: "Kontroluji věk..." },
-        { at: 62, text: "Připojuji tvého ajťáka..." },
-        { at: 84, text: "Ještě chvilku..." },
-        { at: 100, text: "Hotovo!" }
+      const installSteps = [
+        {
+          targetPct: 22,
+          duration: 750,
+          statusLoading: "Spouštím instalaci...",
+          statusWaiting: "Nalezena chyba — potvrď opravu",
+          icon: "🛠️",
+          text: "Opravena chyba: „Je mi teprve sedmnáct“",
+          btnLabel: "Odstranit chybu ✓"
+        },
+        {
+          targetPct: 48,
+          duration: 750,
+          statusLoading: "Mažu omezení do 18 let...",
+          statusWaiting: "Nová funkce připravena",
+          icon: "🥂",
+          text: "Odemčena plnoletost a legální přípitek",
+          btnLabel: "Super, dál →"
+        },
+        {
+          targetPct: 74,
+          duration: 750,
+          statusLoading: "Připojuji tvého ajťáka...",
+          statusWaiting: "Čekám na potvrzení",
+          icon: "💻",
+          text: "Přidána neomezená podpora od tvého ajťáka",
+          btnLabel: "Beru! →"
+        },
+        {
+          targetPct: 94,
+          duration: 650,
+          statusLoading: "Dokončuji přípravy...",
+          statusWaiting: "Poslední krok",
+          icon: "🎉",
+          text: "Vše připraveno na tvůj velký den",
+          btnLabel: "Dokončit instalaci 🎉"
+        }
       ];
 
-      const spotlightFixes = [
-        {
-          popAt: 6,
-          shrinkAt: 26,
-          icon: "🛠️",
-          text: "Opravena chyba: „Je mi teprve sedmnáct“"
-        },
-        {
-          popAt: 29,
-          shrinkAt: 49,
-          icon: "🥂",
-          text: "Odemčena plnoletost a legální přípitek"
-        },
-        {
-          popAt: 52,
-          shrinkAt: 72,
-          icon: "💻",
-          text: "Přidána neomezená podpora od tvého ajťáka"
-        },
-        {
-          popAt: 75,
-          shrinkAt: 94,
-          icon: "🎉",
-          text: "Vše připraveno na tvůj velký den"
-        }
-      ].map((item, idx) => ({
-        ...item,
-        index: idx,
-        popped: false,
-        shrunk: false
-      }));
-
+      let currentPct = 0;
+      let currentStepIdx = 0;
       let activeSpotlightEl = null;
 
-      function showSpotlightFix(fix) {
+      function setProgressUI(pct, status) {
+        const rounded = Math.round(pct);
+        progressFill.style.width = pct.toFixed(2) + "%";
+        progressWrap.setAttribute("aria-valuenow", String(rounded));
+        percentText.textContent = rounded + " %";
+        if (status && statusText.textContent !== status) {
+          statusText.textContent = status;
+        }
+      }
+
+      function animateProgressTo(targetPct, durationMs, loadingStatus, onComplete) {
+        const startPct = currentPct;
+        let animStart = null;
+        setProgressUI(currentPct, loadingStatus);
+
+        function tick(timestamp) {
+          if (!animStart) animStart = timestamp;
+          const elapsed = timestamp - animStart;
+          const t = Math.min(elapsed / durationMs, 1);
+          const eased = 1 - Math.pow(1 - t, 2);
+          currentPct = startPct + (targetPct - startPct) * eased;
+          setProgressUI(currentPct, loadingStatus);
+
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            currentPct = targetPct;
+            setProgressUI(targetPct, loadingStatus);
+            onComplete();
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function showStepPrompt(stepIdx) {
+        const step = installSteps[stepIdx];
+        if (!step) return;
+
         if (spotlightPlaceholder) {
           spotlightPlaceholder.style.display = "none";
         }
         if (activeSpotlightEl) {
           activeSpotlightEl.remove();
         }
+
+        statusText.textContent = step.statusWaiting;
+
         const card = document.createElement("div");
         card.className = "spotlight-card entering";
         card.innerHTML = `
-          <span class="spotlight-icon" aria-hidden="true">${fix.icon}</span>
-          <span class="spotlight-text">${fix.text}</span>
+          <div class="spotlight-row">
+            <span class="spotlight-icon" aria-hidden="true">${step.icon}</span>
+            <span class="spotlight-text">${step.text}</span>
+          </div>
+          <button type="button" class="spotlight-btn">${step.btnLabel}</button>
         `;
+
+        const btn = card.querySelector(".spotlight-btn");
+        let clicked = false;
+        btn.addEventListener("click", () => {
+          if (clicked) return;
+          clicked = true;
+          btn.disabled = true;
+          confirmCurrentStep(stepIdx, card);
+        });
+
         spotlightStage.appendChild(card);
         activeSpotlightEl = card;
       }
 
-      function shrinkSpotlightToList(fix) {
-        const targetListItem = changelogItems[fix.index];
-        if (activeSpotlightEl) {
-          const elToShrink = activeSpotlightEl;
-          elToShrink.classList.remove("entering");
-          elToShrink.classList.add("shrinking");
-          setTimeout(() => {
-            if (elToShrink.parentNode) elToShrink.remove();
-            if (activeSpotlightEl === elToShrink) activeSpotlightEl = null;
-          }, 380);
-        }
+      function confirmCurrentStep(stepIdx, cardEl) {
+        const targetListItem = changelogItems[stepIdx];
+        cardEl.classList.remove("entering");
+        cardEl.classList.add("shrinking");
+
+        setTimeout(() => {
+          if (cardEl.parentNode) cardEl.remove();
+          if (activeSpotlightEl === cardEl) activeSpotlightEl = null;
+        }, 380);
+
         setTimeout(() => {
           if (targetListItem) {
             targetListItem.classList.add("visible");
           }
         }, 150);
+
+        currentStepIdx = stepIdx + 1;
+        if (currentStepIdx < installSteps.length) {
+          const nextStep = installSteps[currentStepIdx];
+          setTimeout(() => {
+            animateProgressTo(nextStep.targetPct, nextStep.duration, nextStep.statusLoading, () => {
+              showStepPrompt(currentStepIdx);
+            });
+          }, 220);
+        } else {
+          setTimeout(() => {
+            animateProgressTo(100, 420, "Hotovo!", () => {
+              spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#86efac;font-weight:600;">Aktualizace je připravená!</div>`;
+              setTimeout(switchToGiftsPhase, 450);
+            });
+          }, 220);
+        }
       }
 
-      let startTime = null;
-      let installDone = false;
-
-      function updateInstallProgress(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const rawProgress = Math.min(elapsed / TOTAL_DURATION_MS, 1);
-        const pct = Math.min(100, Math.round(rawProgress * 100));
-
-        progressFill.style.width = (rawProgress * 100).toFixed(2) + "%";
-        progressWrap.setAttribute("aria-valuenow", String(pct));
-        percentText.textContent = pct + " %";
-
-        for (let i = statusStages.length - 1; i >= 0; i--) {
-          if (pct >= statusStages[i].at) {
-            if (statusText.textContent !== statusStages[i].text) {
-              statusText.textContent = statusStages[i].text;
-            }
-            break;
-          }
-        }
-
-        for (const fix of spotlightFixes) {
-          if (!fix.popped && pct >= fix.popAt) {
-            fix.popped = true;
-            showSpotlightFix(fix);
-          }
-          if (!fix.shrunk && pct >= fix.shrinkAt) {
-            fix.shrunk = true;
-            shrinkSpotlightToList(fix);
-          }
-        }
-
-        if (rawProgress < 1) {
-          requestAnimationFrame(updateInstallProgress);
-        } else if (!installDone) {
-          installDone = true;
-          setTimeout(() => {
-            spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#86efac;font-weight:600;">Aktualizace je připravená!</div>`;
-            setTimeout(switchToGiftsPhase, 420);
-          }, 180);
-        }
+      function startInstallFlow() {
+        const firstStep = installSteps[0];
+        animateProgressTo(firstStep.targetPct, firstStep.duration, firstStep.statusLoading, () => {
+          showStepPrompt(0);
+        });
       }
 
       function switchToGiftsPhase() {
@@ -1041,7 +1130,7 @@
         "2": document.getElementById("modal-pane-2")
       };
       const giftIcons = {
-        "1": { el: document.getElementById("gift-icon-1"), opened: "💻" },
+        "1": { el: document.getElementById("gift-icon-1"), opened: "🎮" },
         "2": { el: document.getElementById("gift-icon-2"), opened: "🤫" }
       };
       const finalMessage = document.getElementById("final-message");
@@ -1106,7 +1195,7 @@
         }
       });
 
-      requestAnimationFrame(updateInstallProgress);
+      startInstallFlow();
     })();
   </script>
 </body>
