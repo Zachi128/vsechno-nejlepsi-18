@@ -377,7 +377,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      min-height: 110px;
+      min-height: 44px;
     }
 
     .changelog-item {
@@ -1041,10 +1041,11 @@
       <div class="changelog-box">
         <div class="changelog-title">Co je nového ve verzi 18.0:</div>
         <ul class="changelog-list" id="changelog-list">
-          <li class="changelog-item" data-index="0">✅ Konec výmluv typu „počkej, ještě mi nebylo 18“</li>
-          <li class="changelog-item" data-index="1">✅ Odemčena plnoletost — konec obav, že ti nenalejou</li>
-          <li class="changelog-item" data-index="2">✅ Přidáno doživotní předplatné na objímání a společné zážitky</li>
-          <li class="changelog-item" data-index="3">✅ Vše připraveno na tvůj velký den</li>
+          <li class="changelog-item" data-index="0">✅ Odemčena plnoletost</li>
+          <li class="changelog-item" data-index="1">✅ Legální přípitek</li>
+          <li class="changelog-item" data-index="2">✅ Konec obav, že ti nenalejou</li>
+          <li class="changelog-item" data-index="3">✅ Plná trestní odpovědnost</li>
+          <li class="changelog-item" data-index="4">✅ Doživotní předplatné na společné zážitky s tím nejlepším klukem</li>
         </ul>
       </div>
     </section>
@@ -1274,39 +1275,48 @@
 
       const installSteps = [
         {
-          targetPct: 22,
-          duration: 750,
-          statusLoading: "Spouštím instalaci...",
-          statusWaiting: "Nalezena změna — potvrď",
-          icon: "😉",
-          text: "Konec výmluv typu „počkej, ještě mi nebylo 18“",
+          targetPct: 18,
+          duration: 650,
+          statusLoading: "Načítám novinky...",
+          statusWaiting: "Krok 1 z 5",
+          icon: "🔓",
+          text: "Odemčena plnoletost",
           btnLabel: "Další"
         },
         {
-          targetPct: 48,
-          duration: 750,
-          statusLoading: "Odemykám nové možnosti...",
-          statusWaiting: "Nová funkce připravena",
+          targetPct: 38,
+          duration: 650,
+          statusLoading: "Připravuji oslavu...",
+          statusWaiting: "Krok 2 z 5",
           icon: "🥂",
-          text: "Odemčena plnoletost — konec obav, že ti nenalejou",
+          text: "Legální přípitek",
           btnLabel: "Další"
         },
         {
-          targetPct: 74,
-          duration: 750,
-          statusLoading: "Nahrávám osobní bonusy...",
-          statusWaiting: "Čekám na potvrzení",
-          icon: "❤️",
-          text: "Přidáno doživotní předplatné na objímání a společné zážitky",
+          targetPct: 58,
+          duration: 650,
+          statusLoading: "Kontroluji bar...",
+          statusWaiting: "Krok 3 z 5",
+          icon: "🍹",
+          text: "Konec obav, že ti nenalejou",
+          btnLabel: "Další"
+        },
+        {
+          targetPct: 78,
+          duration: 650,
+          statusLoading: "Aktualizuji pravidla...",
+          statusWaiting: "Krok 4 z 5",
+          icon: "⚖️",
+          text: "Plná trestní odpovědnost",
           btnLabel: "Další"
         },
         {
           targetPct: 94,
           duration: 650,
-          statusLoading: "Dokončuji přípravy...",
-          statusWaiting: "Poslední krok",
-          icon: "🎉",
-          text: "Vše připraveno na tvůj velký den",
+          statusLoading: "Přidávám to nejlepší...",
+          statusWaiting: "Krok 5 z 5",
+          icon: "❤️",
+          text: "Doživotní předplatné na společné zážitky s tím nejlepším klukem",
           btnLabel: "Další"
         }
       ];
@@ -1412,12 +1422,38 @@
           }, 220);
         } else {
           setTimeout(() => {
-            animateProgressTo(100, 420, "Hotovo!", () => {
-              spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#db2777;font-weight:700;">Aktualizace je připravená!</div>`;
-              setTimeout(switchToGiftsPhase, 450);
+            animateProgressTo(100, 450, "Hotovo!", () => {
+              showFinishPrompt();
             });
           }, 220);
         }
+      }
+
+      function showFinishPrompt() {
+        if (activeSpotlightEl) {
+          activeSpotlightEl.remove();
+        }
+        const finishCard = document.createElement("div");
+        finishCard.className = "spotlight-card entering";
+        finishCard.innerHTML = `
+          <div class="spotlight-row">
+            <span class="spotlight-icon" aria-hidden="true">🎉</span>
+            <span class="spotlight-text">Nová verze úspěšně nainstalována</span>
+          </div>
+          <button type="button" class="spotlight-btn">Dokončit a spustit</button>
+        `;
+
+        const launchBtn = finishCard.querySelector(".spotlight-btn");
+        let launched = false;
+        launchBtn.addEventListener("click", () => {
+          if (launched) return;
+          launched = true;
+          launchBtn.disabled = true;
+          switchToGiftsPhase();
+        });
+
+        spotlightStage.appendChild(finishCard);
+        activeSpotlightEl = finishCard;
       }
 
       function startInstallFlow() {
