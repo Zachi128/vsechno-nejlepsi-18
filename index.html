@@ -7,15 +7,16 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <style>
     :root {
-      --bg-start: #1a1a2e;
-      --bg-end: #16213e;
-      --card-bg: rgba(255, 255, 255, 0.06);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text-main: #f4f5f7;
-      --text-muted: #a6b0cc;
-      --accent: #fb7185;
-      --accent-strong: #e11d48;
-      --gold: #fbbf24;
+      --bg-start: #fff5f8;
+      --bg-mid: #ffe1ed;
+      --bg-end: #ffc7dd;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.96);
+      --text-main: #500724;
+      --text-muted: #9d5273;
+      --accent: #ec4899;
+      --accent-strong: #db2777;
+      --gold: #f59e0b;
     }
 
     *, *::before, *::after {
@@ -30,7 +31,7 @@
       overflow-x: hidden;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text-main);
-      background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -64,7 +65,7 @@
     .party-backdrop::before {
       width: 320px;
       height: 320px;
-      background: #ff4d8d;
+      background: #ff85b3;
       top: -90px;
       left: -80px;
     }
@@ -72,7 +73,7 @@
     .party-backdrop::after {
       width: 340px;
       height: 340px;
-      background: #7c3aed;
+      background: #f472b6;
       bottom: -100px;
       right: -80px;
     }
@@ -82,7 +83,7 @@
       bottom: -160px;
       width: 54px;
       height: 112px;
-      opacity: 0.85;
+      opacity: 0.9;
       animation: floatBalloon linear infinite;
       will-change: transform;
     }
@@ -91,7 +92,7 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 8px 14px rgba(190, 24, 93, 0.16));
     }
 
     .balloon--1 { left: 4%;  width: 50px; animation-duration: 15s; animation-delay: -2s; }
@@ -121,7 +122,7 @@
 
     .sparkle-star {
       position: absolute;
-      color: #fde68a;
+      color: #ec4899;
       font-size: 1rem;
       opacity: 0;
       animation: twinkleStar 3.4s ease-in-out infinite;
@@ -144,12 +145,12 @@
       width: 100%;
       max-width: 540px;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      border-radius: 26px;
       padding: 26px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 54px rgba(219, 39, 119, 0.16), 0 4px 16px rgba(244, 114, 182, 0.12);
     }
 
     @media (min-width: 480px) {
@@ -190,9 +191,9 @@
     h1 {
       font-size: clamp(1.38rem, 5.2vw, 1.82rem);
       line-height: 1.25;
-      font-weight: 700;
+      font-weight: 780;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: #831843;
       margin-bottom: 6px;
     }
 
@@ -214,23 +215,24 @@
 
     .status-text {
       color: var(--text-main);
-      font-weight: 500;
+      font-weight: 600;
       min-height: 1.3em;
     }
 
     .percent-text {
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #fda4af;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #db2777;
       flex-shrink: 0;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      background: #fce7f3;
+      border: 1px solid #fbcfe8;
       overflow: hidden;
       margin-bottom: 18px;
     }
@@ -239,7 +241,7 @@
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #f43f5e, #fb7185, #fbbf24);
+      background: linear-gradient(90deg, #f9a8d4, #ec4899, #db2777);
     }
 
     /* Zvýrazněná karta opravy: vyskočí velká a po odkliknutí se zmenší dolů do seznamu */
@@ -254,18 +256,18 @@
 
     .spotlight-placeholder {
       font-size: 0.86rem;
-      color: rgba(166, 176, 204, 0.78);
+      color: #9d5273;
       text-align: center;
     }
 
     .spotlight-card {
       width: 100%;
       padding: 15px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-left: 4px solid var(--accent);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid #fbcfe8;
+      border-left: 4px solid #ec4899;
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.14);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -282,18 +284,19 @@
     .spotlight-btn {
       align-self: flex-end;
       width: 100%;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
       border: none;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
       color: #ffffff;
-      background: var(--accent-strong);
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.26);
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.18s ease, transform 0.14s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
     }
 
     @media (min-width: 440px) {
@@ -303,7 +306,8 @@
     }
 
     .spotlight-btn:hover {
-      background: #be123c;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.36);
+      transform: translateY(-1px);
     }
 
     .spotlight-btn:active {
@@ -348,22 +352,22 @@
 
     .spotlight-text {
       font-size: 1rem;
-      font-weight: 650;
+      font-weight: 700;
       line-height: 1.38;
-      color: #ffffff;
+      color: #500724;
     }
 
     /* Seznam pod progress barem */
     .changelog-box {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-radius: 16px;
       padding: 14px 15px;
     }
 
     .changelog-title {
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
@@ -379,10 +383,11 @@
     .changelog-item {
       font-size: 0.87rem;
       line-height: 1.42;
-      color: #e2e8f0;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.035);
+      color: #500724;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #fce7f3;
       display: none;
     }
 
@@ -421,10 +426,11 @@
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
-      color: #fde68a;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(244, 63, 94, 0.2));
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-weight: 750;
+      color: #be185d;
+      background: #fdf2f8;
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.15);
     }
 
     .celebrate-header {
@@ -434,7 +440,7 @@
     .celebrate-title {
       text-align: center;
       margin-bottom: 8px;
-      background: linear-gradient(120deg, #ffffff 15%, #fbcfe8 60%, #fde68a 100%);
+      background: linear-gradient(120deg, #9d174d 10%, #ec4899 55%, #db2777 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -462,9 +468,9 @@
       min-height: 200px;
       font-family: inherit;
       color: inherit;
-      background: rgba(255, 255, 255, 0.04);
-      border: 2px dashed rgba(255, 255, 255, 0.28);
-      border-radius: 18px;
+      background: linear-gradient(165deg, #ffffff 0%, #fff5f9 100%);
+      border: 2px dashed #f472b6;
+      border-radius: 20px;
       padding: 24px 16px 20px;
       cursor: pointer;
       display: flex;
@@ -473,6 +479,7 @@
       justify-content: center;
       text-align: center;
       gap: 12px;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.1);
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -481,10 +488,10 @@
     .gift-box:not(.opened):hover,
     .gift-box:not(.opened):focus-visible {
       outline: none;
-      transform: translateY(-3px);
-      border-color: rgba(251, 113, 133, 0.8);
-      background: rgba(255, 255, 255, 0.075);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      transform: translateY(-4px);
+      border-color: #db2777;
+      background: #ffffff;
+      box-shadow: 0 14px 32px rgba(236, 72, 153, 0.22);
     }
 
     .gift-box:not(.opened):active {
@@ -495,7 +502,7 @@
       font-size: 4.1rem;
       line-height: 1;
       display: block;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.38));
+      filter: drop-shadow(0 8px 14px rgba(190, 24, 93, 0.2));
       animation: giftBob 2.8s ease-in-out infinite;
       transition: transform 0.25s ease;
     }
@@ -527,8 +534,8 @@
 
     .gift-label {
       font-size: 1.1rem;
-      font-weight: 700;
-      color: #ffffff;
+      font-weight: 750;
+      color: #831843;
     }
 
     .gift-hint {
@@ -539,13 +546,14 @@
     /* Rozbalený box */
     .gift-box.opened {
       border-style: solid;
-      border-color: rgba(251, 113, 133, 0.45);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: #f472b6;
+      background: linear-gradient(160deg, #ffffff 0%, #fdf2f8 100%);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.16);
     }
 
     .gift-box.opened:hover {
       transform: translateY(-2px);
-      border-color: rgba(251, 113, 133, 0.72);
+      border-color: #db2777;
     }
 
     .gift-box.opened .gift-emoji-big {
@@ -570,14 +578,15 @@
 
     .opened-title {
       font-size: 0.98rem;
-      font-weight: 700;
-      color: #ffffff;
+      font-weight: 750;
+      color: #831843;
       line-height: 1.3;
     }
 
     .opened-reopen {
       font-size: 0.8rem;
-      color: #fda4af;
+      font-weight: 600;
+      color: #db2777;
     }
 
     /* =========================================
@@ -587,11 +596,11 @@
       display: none;
       margin-top: 20px;
       padding: 22px 18px;
-      border-radius: 18px;
+      border-radius: 20px;
       text-align: center;
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.2), rgba(168, 85, 247, 0.16));
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      box-shadow: 0 12px 32px rgba(244, 63, 94, 0.18);
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.16);
     }
 
     .final-party-icons {
@@ -608,14 +617,14 @@
     .final-message p {
       font-size: 0.98rem;
       line-height: 1.6;
-      color: #f8fafc;
+      color: #831843;
     }
 
     .final-love {
       margin-top: 8px;
-      font-size: 1.18rem !important;
-      font-weight: 750;
-      color: #fecdd3 !important;
+      font-size: 1.2rem !important;
+      font-weight: 800;
+      color: #db2777 !important;
     }
 
     /* =========================================
@@ -629,7 +638,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(10, 12, 24, 0.78);
+      background: rgba(131, 24, 67, 0.42);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
@@ -648,10 +657,10 @@
       max-width: 450px;
       max-height: 92dvh;
       overflow-y: auto;
-      border-radius: 22px;
-      background: #19213c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      border-radius: 24px;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 28px 65px rgba(131, 24, 67, 0.28);
       padding: 22px 18px 18px;
       transform: scale(0.92) translateY(14px);
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -674,10 +683,11 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      border: 1px solid #fbcfe8;
+      background: #fdf2f8;
+      color: #9d174d;
       font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -687,7 +697,7 @@
     }
 
     .modal-close-x:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: #fce7f3;
     }
 
     .modal-content-pane {
@@ -699,17 +709,17 @@
     }
 
     /* =========================================
-       DÁREK #1: PS4 SERVISNÍ POUKAZ (BOHATÁ VIZUALIZACE)
+       DÁREK #1: PS4 SERVISNÍ POUKAZ (RŮŽOVO-BÍLÝ + PS4)
        ========================================= */
     .ps4-voucher {
       margin-top: 12px;
       margin-bottom: 16px;
       border-radius: 18px;
-      background: linear-gradient(165deg, #0b1b44 0%, #07122e 55%, #0f172a 100%);
-      color: #f8fafc;
+      background: linear-gradient(165deg, #ffffff 0%, #fff5f8 100%);
+      color: #500724;
       overflow: hidden;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 168, 255, 0.22);
-      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      box-shadow: 0 14px 36px rgba(219, 39, 119, 0.16);
+      border: 1.5px solid #f9a8d4;
       position: relative;
     }
 
@@ -720,7 +730,7 @@
       left: -60%;
       width: 55%;
       height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
       transform: rotate(22deg);
       animation: voucherShine 4.6s ease-in-out infinite;
       pointer-events: none;
@@ -738,7 +748,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 3px solid #00d2ff;
-      box-shadow: 0 3px 16px rgba(0, 210, 255, 0.4);
+      box-shadow: 0 3px 14px rgba(0, 168, 255, 0.25);
     }
 
     .ps4-brand {
@@ -758,7 +768,7 @@
     .ps4-scene-wrap {
       position: relative;
       padding: 18px 16px 8px;
-      background: radial-gradient(circle at 50% 45%, rgba(0, 168, 255, 0.22), transparent 68%);
+      background: radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.18), transparent 68%);
     }
 
     .ps4-scene-svg {
@@ -767,7 +777,7 @@
       height: auto;
       margin: 0 auto;
       display: block;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 8px 14px rgba(131, 24, 67, 0.16));
     }
 
     .ps4-voucher-body {
@@ -776,17 +786,17 @@
     }
 
     .ps4-title {
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 800;
       line-height: 1.3;
-      color: #ffffff;
+      color: #831843;
       margin-bottom: 8px;
     }
 
     .ps4-desc {
       font-size: 0.92rem;
       line-height: 1.56;
-      color: #dbeafe;
+      color: #500724;
       margin-bottom: 14px;
     }
 
@@ -802,9 +812,9 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 650;
-      color: #bae6fd;
-      background: rgba(0, 168, 255, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #9d174d;
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
     }
 
     /* Perforovaný výsek poukazu */
@@ -822,8 +832,8 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #19213c;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #ffffff;
+      border: 1.5px solid #f9a8d4;
     }
 
     .voucher-cut::before { left: -10px; }
@@ -832,7 +842,7 @@
     .voucher-dashed {
       width: 100%;
       margin: 0 16px;
-      border-top: 2px dashed rgba(56, 189, 248, 0.38);
+      border-top: 2px dashed #f9a8d4;
     }
 
     .ps4-details {
@@ -845,8 +855,8 @@
     .ps4-detail-box {
       padding: 9px 10px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
       text-align: center;
     }
 
@@ -856,7 +866,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #93c5fd;
+      color: #9d5273;
       margin-bottom: 2px;
     }
 
@@ -864,25 +874,25 @@
       display: block;
       font-size: 0.9rem;
       font-weight: 800;
-      color: #ffffff;
+      color: #831843;
     }
 
     .ps4-voucher-foot {
       padding: 11px 16px 14px;
-      background: rgba(0, 0, 0, 0.28);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #fdf2f8;
+      border-top: 1px solid #fbcfe8;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #9d5273;
     }
 
     .ps4-sign {
       font-weight: 750;
-      color: #fda4af;
+      color: #db2777;
     }
 
     /* =========================================
@@ -891,11 +901,11 @@
     .secret-card {
       margin-top: 12px;
       margin-bottom: 16px;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 28px 20px 24px;
       text-align: center;
-      background: linear-gradient(165deg, #212a4d 0%, #171e38 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(165deg, #fff5f8 0%, #fce7f3 100%);
+      border: 1.5px solid #f9a8d4;
     }
 
     .secret-icon {
@@ -907,33 +917,35 @@
 
     .secret-title {
       font-size: 1.28rem;
-      font-weight: 750;
-      color: #ffffff;
+      font-weight: 780;
+      color: #831843;
       margin-bottom: 10px;
     }
 
     .secret-desc {
       font-size: 0.96rem;
       line-height: 1.6;
-      color: #dbe2f2;
+      color: #500724;
     }
 
     .modal-action-btn {
       width: 100%;
       padding: 13px 18px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: none;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
       color: #ffffff;
-      background: var(--accent-strong);
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.25);
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .modal-action-btn:hover {
-      background: #be123c;
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.35);
+      transform: translateY(-1px);
     }
 
     .modal-action-btn:active {
@@ -950,54 +962,54 @@
   </style>
 </head>
 <body>
-  <!-- Plovoucí narozeninové balónky a hvězdičky na pozadí -->
+  <!-- Plovoucí růžové a bílé narozeninové balónky a jiskry -->
   <div class="party-backdrop" aria-hidden="true">
     <div class="balloon balloon--1">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C24 85, 36 98, 28 118" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
-        <polygon points="30,66 25,73 35,73" fill="#e11d48"/>
-        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#fb7185"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.35)"/>
+        <path d="M30 70 C24 85, 36 98, 28 118" stroke="rgba(219,39,119,0.38)" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="30,66 25,73 35,73" fill="#db2777"/>
+        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#ec4899"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.45)"/>
       </svg>
     </div>
     <div class="balloon balloon--2">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C35 86, 25 100, 31 118" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
-        <polygon points="30,66 25,73 35,73" fill="#d97706"/>
-        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#fbbf24"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.4)"/>
+        <path d="M30 70 C35 86, 25 100, 31 118" stroke="rgba(219,39,119,0.35)" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="30,66 25,73 35,73" fill="#f9a8d4"/>
+        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#ffffff" stroke="rgba(244,114,182,0.35)" stroke-width="1"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(244,114,182,0.22)"/>
       </svg>
     </div>
     <div class="balloon balloon--3">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C25 88, 35 102, 29 118" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>
-        <polygon points="30,66 25,73 35,73" fill="#7c3aed"/>
-        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#a855f7"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.32)"/>
+        <path d="M30 70 C25 88, 35 102, 29 118" stroke="rgba(219,39,119,0.35)" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="30,66 25,73 35,73" fill="#ec4899"/>
+        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#f9a8d4"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.5)"/>
       </svg>
     </div>
     <div class="balloon balloon--4">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C34 86, 24 100, 30 118" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>
-        <polygon points="30,66 25,73 35,73" fill="#0284c7"/>
-        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#38bdf8"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.35)"/>
+        <path d="M30 70 C34 86, 24 100, 30 118" stroke="rgba(219,39,119,0.35)" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="30,66 25,73 35,73" fill="#e11d48"/>
+        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#fda4af"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.48)"/>
       </svg>
     </div>
     <div class="balloon balloon--5">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C24 85, 36 98, 28 118" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M30 70 C24 85, 36 98, 28 118" stroke="rgba(219,39,119,0.38)" stroke-width="1.6" stroke-linecap="round"/>
         <polygon points="30,66 25,73 35,73" fill="#db2777"/>
         <ellipse cx="30" cy="36" rx="24" ry="30" fill="#f472b6"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.35)"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.45)"/>
       </svg>
     </div>
     <div class="balloon balloon--6">
       <svg viewBox="0 0 60 120" fill="none">
-        <path d="M30 70 C35 86, 25 100, 31 118" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"/>
-        <polygon points="30,66 25,73 35,73" fill="#059669"/>
-        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#34d399"/>
-        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(255,255,255,0.35)"/>
+        <path d="M30 70 C35 86, 25 100, 31 118" stroke="rgba(219,39,119,0.35)" stroke-width="1.6" stroke-linecap="round"/>
+        <polygon points="30,66 25,73 35,73" fill="#f472b6"/>
+        <ellipse cx="30" cy="36" rx="24" ry="30" fill="#fff1f2" stroke="rgba(244,114,182,0.35)" stroke-width="1"/>
+        <ellipse cx="22" cy="24" rx="7" ry="12" transform="rotate(-20 22 24)" fill="rgba(244,114,182,0.2)"/>
       </svg>
     </div>
     <span class="sparkle-star">✦</span>
@@ -1041,18 +1053,18 @@
     <section id="phase-gifts" class="phase hidden" aria-hidden="true">
       <div class="celebrate-header">
         <svg class="party-bunting" viewBox="0 0 360 32" fill="none" aria-hidden="true">
-          <path d="M6 4 Q180 18 354 4" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-          <polygon points="24,6 48,8 35,26" fill="#fb7185"/>
-          <polygon points="68,9 92,10 79,28" fill="#fbbf24"/>
-          <polygon points="114,11 138,12 126,29" fill="#38bdf8"/>
-          <polygon points="166,12 194,12 180,30" fill="#a855f7"/>
-          <polygon points="222,12 246,11 234,29" fill="#34d399"/>
-          <polygon points="268,10 292,9 281,28" fill="#fbbf24"/>
-          <polygon points="312,8 336,6 325,26" fill="#f472b6"/>
+          <path d="M6 4 Q180 18 354 4" stroke="rgba(219,39,119,0.35)" stroke-width="1.5"/>
+          <polygon points="24,6 48,8 35,26" fill="#f472b6"/>
+          <polygon points="68,9 92,10 79,28" fill="#ffffff" stroke="#fbcfe8" stroke-width="1"/>
+          <polygon points="114,11 138,12 126,29" fill="#ec4899"/>
+          <polygon points="166,12 194,12 180,30" fill="#fbcfe8"/>
+          <polygon points="222,12 246,11 234,29" fill="#db2777"/>
+          <polygon points="268,10 292,9 281,28" fill="#ffffff" stroke="#fbcfe8" stroke-width="1"/>
+          <polygon points="312,8 336,6 325,26" fill="#fda4af"/>
         </svg>
         <div class="celebrate-badge">🎈 Dneska je ti 18! 🎂</div>
       </div>
-      <h1 class="celebrate-title">Všechno nejlepší k 18! 🎉</h1>
+      <h1 class="celebrate-title">Všechno nejlepší k 18! <span style="-webkit-text-fill-color:initial;background:none;">🎉</span></h1>
       <p class="subtitle celebrate-subtitle">Aktualizace proběhla úspěšně. Klikni na dárky a rozbal je:</p>
 
       <div class="gifts-grid">
@@ -1111,7 +1123,7 @@
           <div class="ps4-scene-wrap">
             <svg class="ps4-scene-svg" viewBox="0 0 280 124" fill="none" aria-hidden="true">
               <!-- Podložka / stín -->
-              <ellipse cx="140" cy="112" rx="116" ry="8" fill="rgba(0,0,0,0.45)" />
+              <ellipse cx="140" cy="112" rx="116" ry="8" fill="rgba(219, 39, 119, 0.14)" />
 
               <!-- Konzole PS4 (horní a spodní zkosená část + modrý LED pruh) -->
               <polygon points="36,24 234,24 218,52 20,52" fill="#1e293b" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
@@ -1146,10 +1158,10 @@
               </g>
 
               <!-- Jiskry čistoty kolem konzole -->
-              <path d="M248 22 L251 30 L259 33 L251 36 L248 44 L245 36 L237 33 L245 30 Z" fill="#fde68a"/>
-              <path d="M22 18 L24 23 L29 25 L24 27 L22 32 L20 27 L15 25 L20 23 Z" fill="#7dd3fc"/>
-              <circle cx="256" cy="56" r="2.5" fill="#7dd3fc" opacity="0.85"/>
-              <circle cx="264" cy="44" r="1.8" fill="#fde68a" opacity="0.85"/>
+              <path d="M248 22 L251 30 L259 33 L251 36 L248 44 L245 36 L237 33 L245 30 Z" fill="#ec4899"/>
+              <path d="M22 18 L24 23 L29 25 L24 27 L22 32 L20 27 L15 25 L20 23 Z" fill="#0ea5e9"/>
+              <circle cx="256" cy="56" r="2.5" fill="#f472b6" opacity="0.9"/>
+              <circle cx="264" cy="44" r="2" fill="#f59e0b" opacity="0.9"/>
             </svg>
           </div>
 
@@ -1204,9 +1216,11 @@
 
   <script>
     (function () {
+      const partyColors = ["#ec4899", "#f472b6", "#fbcfe8", "#ffffff", "#fbbf24"];
+
       function fireConfetti(options) {
         if (typeof window.confetti === "function") {
-          window.confetti(options);
+          window.confetti({ colors: partyColors, ...options });
         }
       }
 
@@ -1399,7 +1413,7 @@
         } else {
           setTimeout(() => {
             animateProgressTo(100, 420, "Hotovo!", () => {
-              spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#86efac;font-weight:600;">Aktualizace je připravená!</div>`;
+              spotlightStage.innerHTML = `<div class="spotlight-placeholder" style="color:#db2777;font-weight:700;">Aktualizace je připravená!</div>`;
               setTimeout(switchToGiftsPhase, 450);
             });
           }, 220);
