@@ -351,17 +351,24 @@
       background: linear-gradient(90deg, #f9a8d4, #ec4899, #db2777);
     }
 
-    /* Zvýrazněná karta opravy: vyskočí velká a po odkliknutí se zmenší dolů do seznamu */
+    /* Zvýrazněná karta opravy: pevná výška, aby progress bar ani tlačítko necestovaly */
     .spotlight-stage {
       position: relative;
-      min-height: 122px;
+      height: 156px;
       margin-bottom: 14px;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
     }
 
+    @media (min-width: 440px) {
+      .spotlight-stage {
+        height: 140px;
+      }
+    }
+
     .spotlight-placeholder {
+      align-self: center;
       font-size: 0.86rem;
       color: #9d5273;
       text-align: center;
@@ -369,6 +376,7 @@
 
     .spotlight-card {
       width: 100%;
+      height: 100%;
       padding: 15px 16px;
       border-radius: 16px;
       background: #ffffff;
@@ -377,7 +385,8 @@
       box-shadow: 0 10px 26px rgba(236, 72, 153, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       transform-origin: center bottom;
       will-change: transform, opacity;
     }
@@ -495,11 +504,15 @@
       border-radius: 10px;
       background: #ffffff;
       border: 1px solid #fce7f3;
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
     }
 
     .changelog-item.visible {
-      display: block;
+      visibility: visible;
+      pointer-events: auto;
       animation: settleIntoList 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -770,7 +783,68 @@
       box-shadow: 0 28px 65px rgba(131, 24, 67, 0.28);
       padding: 22px 18px 18px;
       transform: scale(0.92) translateY(14px);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.25s ease;
+    }
+
+    .modal-window.is-finale {
+      max-width: 520px;
+      background: linear-gradient(165deg, #ffffff 0%, #fff0f6 55%, #fce7f3 100%);
+      border: 2.5px solid #f472b6;
+      box-shadow: 0 32px 80px rgba(190, 24, 93, 0.35);
+      padding: 32px 22px 24px;
+    }
+
+    /* =========================================
+       FINÁLNÍ PŘÁNÍ PŘES OBRAZOVKU (MODAL)
+       ========================================= */
+    .finale-hero {
+      text-align: center;
+      padding: 12px 6px 22px;
+    }
+
+    .finale-icons {
+      font-size: clamp(2.1rem, 7vw, 2.7rem);
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+      animation: giftBob 2.6s ease-in-out infinite;
+    }
+
+    .finale-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #be185d;
+      background: #ffffff;
+      border: 1.5px solid #f9a8d4;
+      margin-bottom: 14px;
+    }
+
+    .finale-heading {
+      font-size: clamp(1.55rem, 6vw, 2.15rem);
+      line-height: 1.22;
+      font-weight: 850;
+      color: #831843;
+      margin-bottom: 12px;
+    }
+
+    .finale-sub {
+      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      line-height: 1.55;
+      color: #500724;
+      margin-bottom: 18px;
+    }
+
+    .finale-love-big {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: clamp(1.35rem, 5vw, 1.7rem);
+      font-weight: 850;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      box-shadow: 0 12px 28px rgba(219, 39, 119, 0.3);
     }
 
     @media (min-width: 480px) {
@@ -1342,6 +1416,18 @@
         </div>
         <button type="button" class="modal-action-btn" data-close-modal>Zpět k dárkům</button>
       </div>
+
+      <!-- FÁZE 3: Velké finální přání přes obrazovku -->
+      <div id="modal-pane-finale" class="modal-content-pane">
+        <div class="finale-hero">
+          <div class="finale-icons" aria-hidden="true">🎈🎂🥂💖</div>
+          <div class="finale-badge">Všechno nejlepší k 18!</div>
+          <h2 class="finale-heading">Všechno nejlepší k 18. narozeninám!</h2>
+          <p class="finale-sub">Užij si dnešní den naplno.</p>
+          <div class="finale-love-big">Miluju tě ❤️</div>
+        </div>
+        <button type="button" class="modal-action-btn" data-close-modal>Zpět k dárkům</button>
+      </div>
     </div>
   </div>
 
@@ -1610,11 +1696,13 @@
 
       const giftButtons = Array.from(document.querySelectorAll(".gift-box"));
       const giftModal = document.getElementById("gift-modal");
+      const modalWindow = giftModal.querySelector(".modal-window");
       const modalCloseX = document.getElementById("modal-close-x");
       const modalCloseBtns = Array.from(document.querySelectorAll("[data-close-modal]"));
       const modalPanes = {
         "1": document.getElementById("modal-pane-1"),
-        "2": document.getElementById("modal-pane-2")
+        "2": document.getElementById("modal-pane-2"),
+        "finale": document.getElementById("modal-pane-finale")
       };
       const giftIcons = {
         "1": { el: document.getElementById("gift-icon-1"), opened: "🎮" },
@@ -1625,27 +1713,29 @@
       const openedGifts = new Set();
       let finaleShown = false;
 
-      function openGiftModal(giftId) {
+      function openGiftModal(paneKey) {
         Object.values(modalPanes).forEach((pane) => pane.classList.remove("active"));
-        if (modalPanes[giftId]) {
-          modalPanes[giftId].classList.add("active");
+        if (modalPanes[paneKey]) {
+          modalPanes[paneKey].classList.add("active");
         }
+        modalWindow.classList.toggle("is-finale", paneKey === "finale");
         giftModal.classList.add("open");
         giftModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
       }
 
       function closeGiftModal() {
+        const wasFinale = modalPanes.finale.classList.contains("active");
         giftModal.classList.remove("open");
         giftModal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
 
-        if (openedGifts.size === giftButtons.length && !finaleShown) {
+        if (!wasFinale && openedGifts.size === giftButtons.length && !finaleShown) {
           finaleShown = true;
+          finalMessage.classList.add("visible");
           setTimeout(() => {
-            finalMessage.classList.add("visible");
+            openGiftModal("finale");
             launchFinaleConfetti();
-            finalMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }, 400);
         }
       }
